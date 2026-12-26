@@ -253,6 +253,7 @@ select {
 }
 .sample-offer {
   position: absolute;
+  background: var(--stage);
   inset: 0;
   display: flex;
   flex-direction: column;
@@ -260,8 +261,19 @@ select {
   justify-content: center;
   gap: 8px;
   text-align: center;
-  padding: 16px;
+  padding: 16px 16px min(15vh, 110px);
   pointer-events: none;
+}
+.stage.dragging .sample-offer {
+  visibility: hidden;
+}
+.sample-offer.compact {
+  background: transparent;
+  justify-content: flex-start;
+}
+.sample-offer.compact img,
+.sample-offer.compact p {
+  display: none;
 }
 .sample-offer[hidden],
 .stage.dragging .sample-offer {
@@ -269,9 +281,33 @@ select {
 }
 .sample-offer button {
   pointer-events: auto;
+  padding: 10px 16px;
+  max-width: 100%;
+  border-radius: 12px;
+  background: var(--panel);
+  font-weight: 600;
+}
+.sample-offer button:disabled {
+  cursor: progress;
+  color: var(--muted);
+}
+.sample-offer button img {
+  display: block;
+  width: min(136px, 30vw, 22vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin: 8px auto 10px;
 }
 .sample-offer p {
   margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+@media (max-height: 490px) {
+  .sample-offer button img,
+  .sample-offer p {
+    display: none;
+  }
 }
 .stage canvas {
   touch-action: none;
@@ -435,6 +471,9 @@ table.kv th {
 }
 table.kv tbody tr td:first-child {
   color: var(--muted);
+}
+.settings-view table.kv:not(.wide) tbody tr td:first-child {
+  min-width: 7em;
 }
 table.kv.wide tbody tr td:first-child {
   color: inherit;

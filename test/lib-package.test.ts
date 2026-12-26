@@ -115,7 +115,18 @@ describe.skipIf(!built)("the built package", () => {
     120000,
   );
 
-  it("runs the Node example on the sample model", () => {
+  it("runs the Node example on Rosette by default, even with other models installed", () => {
+    const out = execFileSync(
+      process.execPath,
+      [join(root, "examples", "node", "evaluate.mjs"), "--seconds", "1"],
+      { cwd: root, encoding: "utf8" },
+    );
+    expect(out).toMatch(/Rosette\.model3\.json: 131 parameters, 165 drawables, physics on/);
+    expect(out).toMatch(/motion motions\/HeadTurn\.motion3\.json: started/);
+    expect(out).toMatch(/visible bounds: x -?\d/);
+  }, 60000);
+
+  it("runs the Node example on Mochi when requested", () => {
     const out = execFileSync(
       process.execPath,
       [
@@ -132,11 +143,17 @@ describe.skipIf(!built)("the built package", () => {
   }, 60000);
 
   it.skipIf(!HAVE_DEEPSEEK)(
-    "runs the Node example",
+    "runs the Node example on DeepSeek-chan when requested",
     () => {
       const out = execFileSync(
         process.execPath,
-        [join(root, "examples", "node", "evaluate.mjs"), "--seconds", "1"],
+        [
+          join(root, "examples", "node", "evaluate.mjs"),
+          DEEPSEEK,
+          "Animation/脱捕.motion3.json",
+          "--seconds",
+          "1",
+        ],
         { cwd: root, encoding: "utf8" },
       );
       expect(out).toMatch(/509 parameters, 715 drawables, physics on/);

@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
     <title>Mochi2D embed example</title>
     <style>
       body {
@@ -51,40 +52,60 @@
         const el = document.getElementById("log");
         if (el) el.textContent = text;
       };
-      // ?model=<URL of a *.model3.json or a .zip>; by default DeepSeek-chan from
-      // assets/models/DeepSeek/ (served under /models/ by npm run example:embed).
-      const url =
-        new URLSearchParams(location.search).get("model") ??
-        "../../models/DeepSeek/大肥鱼.model3.json";
+      // Pass ?model=<URL of a *.model3.json or a .zip> to try a different model.
+      const requested = new URLSearchParams(location.search).get("model");
+      const url = requested ?? "../../models/samples/rosette/Rosette.model3.json";
 
-      const view = new MochiView(document.getElementById("model"), { look: "follow" });
+      const canvas = document.getElementById("model");
+      const view = new MochiView(canvas, { look: "follow" });
       const model = await view.load(url).catch((e) => {
         // A missing model gets the hint; a refused or damaged one, its error's name and message.
         const missing = e.name === "FileNotFoundError" || /\b404\b|not found/i.test(e.message);
         log(
           missing
-            ? `Could not load ${url}: ${e.message}. Put DeepSeek-chan in assets/models/DeepSeek/ ` +
-                "(see the README), or open this page with ?model=<URL of a model>."
+            ? `Could not load ${url}: ${e.message}. Check the model path or use ?model=<URL of a model>.`
             : `Could not load ${url}: ${e.name}: ${e.message}`,
         );
         throw e;
       });
       log(`${model.name}: ${model.parameters.length} parameters. ${model.textureNotice ?? ""}`);
 
+      // Rosette has extra canvas space for movement. Fit the painted portrait
+      // (1 × 1.5 model units), leaving room for the hair.
+      if (requested === null) {
+        new ResizeObserver(() => {
+          view.resize();
+          const scale = Math.min(canvas.clientWidth / 1.15, canvas.clientHeight / 1.63);
+          const { zoom, pixelsPerUnit } = view.viewTransform;
+          if (pixelsPerUnit > 0) view.setView({ zoom: (scale * zoom) / pixelsPerUnit, y: -1 / 16 });
+        }).observe(canvas);
+      }
+
       // Taps report the settings' hit areas (or the topmost drawable).
       view.on("tap", (e) =>
         log(e.areas.length ? `Hit: ${e.areas.join(", ")}` : `Tapped ${e.drawable ?? "nothing"}`),
       );
       view.on("hit", (e) => {
-        const group = model.motionGroups.find((g) => g.name.toLowerCase().startsWith("tap"));
+        // Rosette winks on a head tap, greets on a body or skirt tap, and
+        // plays Breeze for her ribbon. Other models can name their own groups.
+        const group =
+          model.motionGroups.find((g) => e.areas.includes(g.name)) ??
+          model.motionGroups.find((g) => e.areas.some((area) => "Tap" + area === g.name)) ??
+          model.motionGroups.find((g) => g.name === "TapBody") ??
+          model.motionGroups.find((g) => g.name.toLowerCase().startsWith("tap"));
         if (group) void model.startMotion(group.name);
       });
       view.on("motionevent", (e) => log(`Motion event: ${e.value}`));
-      view.on("motionend", (e) => log(`Motion ${e.motion} ended (${e.reason})`));
+      view.on("motionend", (e) => {
+        if (e.group !== "Idle") log(`Motion ${e.motion} ended (${e.reason})`);
+      });
 
       // A motion: a settings group if there is one, else a motion file of DeepSeek-chan.
       document.getElementById("motion").onclick = async () => {
-        const group = model.motionGroups.find((g) => g.name !== "Idle") ?? model.motionGroups[0];
+        const group =
+          model.motionGroups.find((g) => g.name === "Turn") ??
+          model.motionGroups.find((g) => g.name !== "Idle") ??
+          model.motionGroups[0];
         const ok = group
           ? await model.startMotion(group.name)
           : await model.startMotionFile("Animation/脱捕.motion3.json");

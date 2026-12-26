@@ -1,0 +1,149 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "Rosette.moc3",
+    "Textures": [
+      "Rosette.4096/texture_00.png",
+      "Rosette.4096/texture_01.png"
+    ],
+    "Physics": "Rosette.physics3.json",
+    "DisplayInfo": "Rosette.cdi3.json",
+    "Expressions": [
+      {
+        "Name": "SoftSmile",
+        "File": "expressions/SoftSmile.exp3.json"
+      },
+      {
+        "Name": "Blush",
+        "File": "expressions/Blush.exp3.json"
+      },
+      {
+        "Name": "Fond",
+        "File": "expressions/Fond.exp3.json"
+      },
+      {
+        "Name": "Pout",
+        "File": "expressions/Pout.exp3.json"
+      },
+      {
+        "Name": "Surprise",
+        "File": "expressions/Surprise.exp3.json"
+      },
+      {
+        "Name": "Drowsy",
+        "File": "expressions/Drowsy.exp3.json"
+      },
+      {
+        "Name": "Concern",
+        "File": "expressions/Concern.exp3.json"
+      },
+      {
+        "Name": "Skeptical",
+        "File": "expressions/Skeptical.exp3.json"
+      },
+      {
+        "Name": "Joy",
+        "File": "expressions/Joy.exp3.json"
+      },
+      {
+        "Name": "Glare",
+        "File": "expressions/Glare.exp3.json"
+      },
+      {
+        "Name": "DeathStare",
+        "File": "expressions/DeathStare.exp3.json"
+      },
+      {
+        "Name": "Ornaments",
+        "File": "expressions/Ornaments.exp3.json"
+      }
+    ],
+    "Motions": {
+      "Idle": [
+        {
+          "File": "motions/Stillness.motion3.json"
+        }
+      ],
+      "TapHead": [
+        {
+          "File": "motions/Wink.motion3.json"
+        }
+      ],
+      "TapBody": [
+        {
+          "File": "motions/Greeting.motion3.json"
+        }
+      ],
+      "Ribbon": [
+        {
+          "File": "motions/Breeze.motion3.json"
+        }
+      ],
+      "React": [
+        {
+          "File": "motions/DoubleTake.motion3.json"
+        }
+      ],
+      "Laugh": [
+        {
+          "File": "motions/Laugh.motion3.json"
+        }
+      ],
+      "Listen": [
+        {
+          "File": "motions/Curiosity.motion3.json"
+        }
+      ],
+      "Speak": [
+        {
+          "File": "motions/Whisper.motion3.json"
+        }
+      ],
+      "Turn": [
+        {
+          "File": "motions/HeadTurn.motion3.json"
+        }
+      ],
+      "Watch": [
+        {
+          "File": "motions/Attention.motion3.json"
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": [
+        "ParamMouthOpenY"
+      ]
+    }
+  ],
+  "HitAreas": [
+    {
+      "Id": "ArtMeshCheek",
+      "Name": "Head"
+    },
+    {
+      "Id": "ArtMeshBlouse",
+      "Name": "Body"
+    },
+    {
+      "Id": "ArtMeshSkirt",
+      "Name": "Skirt"
+    },
+    {
+      "Id": "ArtMeshWingsR",
+      "Name": "Ribbon"
+    }
+  ]
+}

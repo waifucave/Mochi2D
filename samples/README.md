@@ -1,5 +1,28 @@
 # Sample models
 
+## `rosette/` — Rosette
+
+[Rosette](rosette/Rosette.model3.json) is the default sample in the viewer
+and the embed, PixiJS and Node examples. Her model and artwork are
+distributed under the [MIT License](rosette/LICENSE.txt).
+
+![Rosette turning, winking and changing expressions in Mochi2D](../docs/images/rosette-expressions.png)
+
+Run `npm run dev` and [open Rosette](http://localhost:5173/?model=samples/rosette/Rosette.model3.json).
+Double-click a file in **Resources** to play it. Try **HeadTurn** under
+**Motions › Turn**, then **Glare** or **DeathStare** under **Expressions**.
+**Ornaments** adds the floating bow, chains and hearts.
+
+The folder contains a version 4 `.moc3`, two 4096 × 4096 textures, display
+names, physics, ten motions and twelve expressions. The rig has 131
+parameters and 165 drawables. It uses the EyeBlink and LipSync groups
+and has four hit areas. The 5120 × 4096 canvas leaves room for movement
+around the portrait. The viewer fits the pose above its playback controls.
+
+To include Rosette in a static viewer, run
+`npm run build:static -- --models samples/rosette`. Serve `dist/viewer/`
+and use `?model=rosette/Rosette.model3.json` to open her at startup.
+
 ## `mochi/` — «Mochi»
 
 A small model to try: `mochi.model3.json`, `mochi.moc3` (version 5), its texture, display info,

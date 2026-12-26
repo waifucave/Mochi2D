@@ -1,0 +1,132 @@
+{
+  "Type": "Live2D Expression",
+  "FadeInTime": 0.17,
+  "FadeOutTime": 0.34,
+  "Parameters": [
+    {
+      "Id": "ParamAnger",
+      "Value": 1,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamBrowLAngle",
+      "Value": -1,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamBrowRAngle",
+      "Value": -1,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamBrowLForm",
+      "Value": -0.19,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamBrowRForm",
+      "Value": -0.18,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamBrowInnerUp",
+      "Value": -0.83,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamBrowLX",
+      "Value": -0.46,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamBrowRX",
+      "Value": -0.46,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamBrowLY",
+      "Value": -0.69,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamBrowRY",
+      "Value": -0.75,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamEyeLSmile",
+      "Value": 0,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamEyeRSmile",
+      "Value": 0,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamEyeLSquint",
+      "Value": 0.09,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamEyeRSquint",
+      "Value": 0.06,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamCheek",
+      "Value": 0,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamHeartEyes",
+      "Value": 0,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamMouthForm",
+      "Value": -0.86,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamMouthCornerL",
+      "Value": -0.3,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamMouthCornerR",
+      "Value": -0.43,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamMouthPress",
+      "Value": 0.27,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamEyeLOpen",
+      "Value": 0.938,
+      "Blend": "Multiply"
+    },
+    {
+      "Id": "ParamEyeROpen",
+      "Value": 0.97,
+      "Blend": "Multiply"
+    },
+    {
+      "Id": "ParamEyeBallForm",
+      "Value": -0.45,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamEyeLight",
+      "Value": 0.36,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamConvergence",
+      "Value": 0.23,
+      "Blend": "Add"
+    }
+  ]
+}

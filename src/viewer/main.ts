@@ -38,6 +38,7 @@ import { AudioPanel } from "./audio-panel.js";
 import { describeRenderStats, formatRenderStats } from "./controls/render-stats.js";
 import { AnimationUi } from "./animation-panel.js";
 import { initLayout } from "./layout.js";
+import { isRosette, rosetteView, viewerSample } from "./samples.js";
 import { initMenus } from "./menus.js";
 import { ItemsUi } from "./items-panel.js";
 import { ResourceTree, buildResources, type ResourceNode } from "./resources.js";
@@ -126,6 +127,10 @@ let model: StageModel | null = null;
 let parameterList: SliderList | null = null;
 let partList: SliderList | null = null;
 const showHitAreas = $<HTMLInputElement>("show-hit-areas");
+let choseHitAreas = false;
+showHitAreas.addEventListener("change", () => {
+  choseHitAreas = true;
+});
 const audio = new AudioPanel(setStatus, store);
 $<HTMLElement>("panel-audio").replaceChildren(audio.element);
 const animUi = new AnimationUi({
@@ -346,11 +351,13 @@ $<HTMLButtonElement>("screenshot").addEventListener("click", () => {
   });
 });
 const fpsEl = $<HTMLElement>("fps-display");
+const statsEl = $<HTMLElement>("frame-stats");
 const eventsEl = $<HTMLElement>("event-display");
 const showFps = $<HTMLInputElement>("show-fps");
 const showEvents = $<HTMLInputElement>("show-events");
 const syncIndicators = () => {
   fpsEl.hidden = !showFps.checked;
+  statsEl.hidden = !showFps.checked;
   eventsEl.hidden = !showEvents.checked;
 };
 showFps.addEventListener("change", syncIndicators);
@@ -387,7 +394,6 @@ function showEvent(value: string): void {
 }
 
 // Per-frame UI updates (throttled where it touches the DOM a lot).
-const statsEl = $<HTMLElement>("frame-stats");
 let uiAccum = 0;
 stage?.onFrame(({ realDt, time }) => {
   audio.update(realDt);
@@ -431,6 +437,7 @@ interface LoadedFolder {
   files: string[];
   settings: string[];
   activeSettings?: string;
+  listedPath?: string;
 }
 
 let current: LoadedFolder | null = null;
@@ -737,7 +744,7 @@ function mayDiscardEdits(): boolean {
   );
 }
 
-async function openSource(base: FileSource, entry?: string): Promise<void> {
+async function openSource(base: FileSource, entry?: string, listedPath?: string): Promise<void> {
   if (!mayDiscardEdits()) {
     setStatus("Kept the open model and its changes");
     return;
@@ -750,12 +757,13 @@ async function openSource(base: FileSource, entry?: string): Promise<void> {
   const files = [...(source.list() ?? (entry ? [entry] : []))];
   const settings = files.filter((p) => classifyModelFile(p) === "settings");
   const active = entry ?? settings[0];
-  sampleOffer.hidden = true;
+  if (!sampleButton.disabled) sampleOffer.hidden = true;
   current = {
     source,
     files,
     settings,
     ...(active !== undefined ? { activeSettings: active } : {}),
+    ...(listedPath !== undefined ? { listedPath } : {}),
   };
   settingsArea.stopPreview();
   renderResources();
@@ -784,6 +792,9 @@ async function showModel(source: FileSource, settingsPath: string): Promise<void
   model?.dispose();
   model = live;
   stage.model = live;
+  resetView(live);
+  // Start the portrait without red outlines. Respect a choice in Display across model switches.
+  if (!choseHitAreas) showHitAreas.checked = !isRosette(current?.listedPath ?? "");
   if (!mipmaps.checked) applyMipmaps(live);
   live.onFrame = (frame) => {
     for (const e of frame.events) showEvent(e);
@@ -852,6 +863,28 @@ if (stage) {
   };
 }
 
+const playbackBar = stageEl.querySelector<HTMLElement>(".stage-bar")!;
+let portrait: ReturnType<typeof rosetteView> | undefined;
+
+function resetView(live: LiveModel): void {
+  live.resetView();
+  portrait = undefined;
+  if (!isRosette(current?.listedPath ?? "")) return;
+  const { clientWidth: w, clientHeight: h } = canvas;
+  if (!w || !h) return;
+  portrait = rosetteView(w, h, playbackBar.offsetTop, live.framing(w, h).k);
+  Object.assign(live.view, portrait);
+}
+
+// Keep the sample framed on rotation or resize until the user pans or zooms.
+const refit = new ResizeObserver(() => {
+  if (!(model instanceof LiveModel) || !portrait) return;
+  const { dx, dy, zoom } = model.view;
+  if (!dx && dy === portrait.dy && zoom === portrait.zoom) resetView(model);
+});
+refit.observe(canvas);
+refit.observe(playbackBar);
+
 // View: dragging looks (with cursor tracking on); Ctrl-, shift-, middle- or
 // right-drag moves the model, as does any drag with cursor tracking off; two
 // fingers pinch-zoom and move; the wheel (plain or with Alt) zooms about the
@@ -891,7 +924,7 @@ bindGestures(canvas, {
     );
   },
   doubleTap: () => {
-    if (model instanceof LiveModel) model.resetView();
+    if (model instanceof LiveModel) resetView(model);
   },
   pinch: (factor, cx, cy, dx, dy) => {
     if (!(model instanceof LiveModel)) return;
@@ -1140,7 +1173,7 @@ async function openListedModel(settings: string): Promise<void> {
   await modelIndexReady;
   const { source, entry } = listedSource(settings);
   return guarded("Opening model", async () => {
-    await openSource(source, entry);
+    await openSource(source, entry, settings);
     remember({ kind: "listed", ref: settings });
   });
 }
@@ -1162,14 +1195,40 @@ modelSelect.addEventListener("change", () => {
 // ?model=<path in models/index.json, or a URL of a *.model3.json or .zip> opens a model at start.
 const requested = new URLSearchParams(location.search).get("model");
 
-// With no model open, the sample model «Mochi» (samples/mochi/ in the
-// repository, or mochi/ in a static build that includes it) is one click away.
+// The model files are loaded only on demand. A site with no bundled samples
+// keeps its usual empty stage.
 const sampleButton = $<HTMLButtonElement>("open-sample");
+// If someone uses the placeholder's controls, make room to see the result.
+for (const panel of ["panel-parameters", "panel-parts"]) {
+  $(panel).addEventListener("input", (event) => {
+    if (model instanceof MockModel && (event.target as HTMLInputElement).type === "range") {
+      sampleOffer.classList.add("compact");
+    }
+  });
+}
 void modelIndexReady.then(() => {
-  const sample = modelIndex.find((f) => /(^|\/)mochi\/mochi\.model3\.json$/.test(f));
+  const sample = viewerSample(modelIndex);
   if (!sample || requested || current) return;
+  const title = document.createElement("span");
+  const open = `Open the sample model «${sample.name}»`;
+  title.textContent = open;
+  sampleButton.replaceChildren(title);
+  const icon = sample.path.replace(/\.model3\.json$/, ".png");
+  if (isRosette(sample.path) && modelIndex.includes(icon)) {
+    const image = new Image();
+    image.alt = "";
+    image.onload = () => sampleButton.prepend(image);
+    image.src = new URL(icon, modelsBase).href;
+  }
   sampleOffer.hidden = false;
-  sampleButton.onclick = () => void openListedModel(sample);
+  sampleButton.onclick = async () => {
+    sampleButton.disabled = true;
+    title.textContent = `Opening ${sample.name}…`;
+    await openListedModel(sample.path);
+    sampleOffer.hidden = liveModel() !== null;
+    sampleButton.disabled = false;
+    title.textContent = open;
+  };
 });
 if (requested)
   void modelIndexReady.then(() => {

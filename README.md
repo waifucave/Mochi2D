@@ -1,14 +1,14 @@
 # Mochi2D
 
-Mochi2D — an open-source runtime for models made with Live2D Cubism.
+Mochi2D is an open-source TypeScript runtime and WebGL renderer for
+Live2D Cubism models. It reads `.moc3` and `.model3.json` files and plays
+motions, expressions, physics, poses and lip sync.
 
-Mochi2D reads the model files that Live2D Cubism exports: `.moc3` with
-`model3.json`, motions, expressions, physics, pose and the rest. It is a
-from-scratch TypeScript runtime and WebGL renderer.
+[Quick start](#quick-start) · [Viewer guide](docs/viewer.md) · [API](docs/api.md) · [Sample models](samples/README.md)
 
-![The Mochi2D viewer with the sample model «Mochi» open](docs/images/viewer-mochi.png)
+![Mochi2D with Rosette framed from the waist up, her parameters on the left and her files and settings on the right](docs/images/viewer-rosette.png)
 
-_The viewer with the sample model «Mochi» (`samples/mochi/`), its parameters and its files._
+_[Rosette](samples/rosette/) in the viewer with the Ornaments expression on. The model and artwork are included under the [MIT License](samples/rosette/LICENSE.txt)._
 
 **How it was made.** Most of this code was written by AI coding agents
 (Anthropic's Claude) under the direction of the project's maintainer,
@@ -91,16 +91,24 @@ npm ci
 npm run dev
 ```
 
-Then open http://localhost:5173/. With no model open, the viewer offers the
-sample model «Mochi» (`samples/mochi/`, MIT) in one click; it is also in
-**File › Models…**, and http://localhost:5173/?model=samples/mochi/mochi.model3.json
-opens it directly. Models in `assets/models/` (for example DeepSeek-chan, see
-[Test models](#test-models)) appear in **File › Models…** too.
-Open any other model with **File › Open folder…**, **Open zip…** or a URL,
-or drop it on the page. On a phone, serve the viewer to your network
-(`npm run build && npm run viewer -- --host 0.0.0.0`), or build a static copy
-for any web server (`npm run build:static`). Then open a model as a `.zip`
-from the Files app. See [docs/viewer.md](docs/viewer.md).
+Open http://localhost:5173/ and click **Open the sample model «Rosette»**.
+You can also [open Rosette directly](http://localhost:5173/?model=samples/rosette/Rosette.model3.json)
+while the server is running.
+
+- In **Resources**, double-click **HeadTurn.motion3.json** under **Motions › Turn**.
+- Under **Expressions**, double-click **Fond** for heart pupils or **DeathStare** for the shaded eyes.
+- Use the wheel or pinch to zoom. Double-click or double-tap the stage to see the full pose again.
+
+![Four Rosette poses rendered by Mochi2D, showing a right turn, a wink with SoftSmile, the heart pupils of Fond and the red eyes of Death Stare](docs/images/rosette-expressions.png)
+
+**File › Models…** also lists the small [Mochi sample](samples/mochi/) and
+models in `assets/models/`. To open your own model, drop a folder or zip
+onto the stage, or choose **File › Open folder…**, **Open zip…** or **Load URL**.
+
+To try Rosette on a phone, serve the viewer on your network
+(`npm run build && npm run viewer -- --host 0.0.0.0`) or make a
+[static build](docs/viewer.md#static-build) with
+`npm run build:static -- --models samples/rosette`.
 
 **Embed a model in a page.** Build the library, which writes
 `dist/lib/mochi2d.js` (and `.min.js`) with type declarations:
@@ -114,13 +122,13 @@ npm run build:lib
 <script type="module">
   import { MochiView } from "./mochi2d.js";
   const view = new MochiView(document.getElementById("model"));
-  const model = await view.load("models/my-model/my-model.model3.json"); // or a .zip, a File, …
+  const model = await view.load("./samples/rosette/Rosette.model3.json"); // or a .zip, a File, …
   view.on("hit", (e) => model.startMotion("TapBody"));
 </script>
 ```
 
-`npm run example:embed` serves [examples/embed](examples/embed/index.html).
-See [docs/api.md](docs/api.md).
+`npm run example:embed` serves [examples/embed](examples/embed/index.html) with Rosette.
+Pass `?model=<URL>` to try another model. See [docs/api.md](docs/api.md).
 
 **In a PixiJS scene.** `mochi2d/pixi` gives a PixiJS v8 display object
 (PixiJS is a peer dependency):
@@ -131,14 +139,14 @@ const chan = await MochiSprite.from(url, { renderer: app.renderer, ticker: app.t
 app.stage.addChild(chan);
 ```
 
-`npm run example:pixi` serves [examples/pixi](examples/pixi/index.html).
+`npm run example:pixi` serves [examples/pixi](examples/pixi/index.html) with Rosette.
 
 **Evaluate a model headlessly (Node).**
 
 ```js
 import { loadModelFromDisk } from "mochi2d/node"; // dist/lib/node.js
-const model = await loadModelFromDisk("assets/models/DeepSeek/大肥鱼.model3.json");
-await model.startMotionFile("Animation/脱捕.motion3.json");
+const model = await loadModelFromDisk("samples/rosette/Rosette.model3.json");
+await model.startMotionFile("motions/HeadTurn.motion3.json");
 for (let i = 0; i < 60; i++) model.update(1 / 60);
 console.log(model.instance.drawableVertices[0]);
 ```
@@ -153,8 +161,11 @@ downscaled textures. It needs Playwright (an optional peer dependency).
 ```js
 import { NodeRenderer, loadModelFromDisk } from "mochi2d/node";
 const renderer = await NodeRenderer.open();
-const model = await loadModelFromDisk("assets/models/DeepSeek/大肥鱼.model3.json");
-const { png } = await renderer.render(model, { width: 512, height: 1024 });
+const model = await loadModelFromDisk("samples/rosette/Rosette.model3.json");
+const { png } = await renderer.render(model, {
+  width: 640, height: 960,
+  view: { x: 0, y: -1 / 16, pixelsPerUnit: 580 },
+});
 await renderer.close();
 ```
 
@@ -177,9 +188,13 @@ set parameters, play motions, advance time, render a PNG, hit-test, validate.
 ```sh
 npm run build
 # the MCP server, here added to Claude Code (other clients: docs/agent-api.md)
-claude mcp add mochi2d -- node "$PWD/dist/tools/mochi2d-mcp.js" --root "$PWD/assets/models"
-# the command line
-npx mochi2d render assets/models/DeepSeek --params ParamMouthOpenY=1 --out out/open.png
+claude mcp add mochi2d -- node "$PWD/dist/tools/mochi2d-mcp.js" --root "$PWD/samples"
+# full portrait with her head turned
+npm run mochi2d -- render samples/rosette --params ParamAngleX=20 \
+  --size 640x960 --view 0,-0.0625,580 --out out/rosette.png
+# close-up after the expression fades in
+npm run mochi2d -- render samples/rosette --expression DeathStare --time 0.6 \
+  --size 720x720 --view 0,0.35,920 --out out/stare.png
 ```
 
 The server reads files only under its `--root` folders, writes nothing and
@@ -208,7 +223,9 @@ How the pieces fit together: [docs/architecture.md](docs/architecture.md).
 
 ## Test models
 
-The tests and the conformance catalog use **DeepSeek-chan**, a free Live2D
+The viewer and the general examples use [Rosette](samples/README.md).
+Both bundled samples are MIT-licensed. Additional tests and the
+conformance catalog use **DeepSeek-chan**, a free Live2D
 model. It is not in this repository, because its terms of use forbid
 re-uploading the model files. To run the tests that need it:
 
@@ -224,8 +241,8 @@ terms of use that come with it.
 DeepSeek-chan: illustration and PSD by Kamiya Ryoko (神宫凉子); Live2D rigging
 by 霓虹猫_NeonNeko; distributed free by Kamiya Ryoko.
 
-The committed tests use no other model. Live2D Inc.'s own sample models are
-not used with Mochi2D.
+The tests also generate small models for specific cases. Mochi2D does not use
+Live2D Inc.'s own sample models.
 
 ## Development
 
@@ -343,7 +360,7 @@ sources, audio, PNG encoding), `src/viewer` and `src/harness` (pages in
 - `docs/`: [API](docs/api.md), [API stability](docs/api-stability.md), [versioning](docs/versioning.md), [migration from 0.x](docs/migration.md), [model data](docs/moc-data.md), [agent API](docs/agent-api.md), [viewer guide](docs/viewer.md), [architecture](docs/architecture.md), [rendering rules](docs/rendering.md), [resultdiff](docs/resultdiff.md)
 - `CHANGELOG.md`: releases and the versioning policy
 - `llms.txt`: a summary of Mochi2D for language models
-- `samples/`: the sample model «Mochi» ([samples/README.md](samples/README.md))
+- `samples/` contains [Rosette and Mochi](samples/README.md)
 - `examples/`: embedding a model in a page, headless evaluation in Node
 - `scripts/`: build tooling
 

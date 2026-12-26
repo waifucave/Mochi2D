@@ -1838,12 +1838,14 @@ formatResultJson(result); // as written to pose.result.json
 
 - `examples/embed/index.html`: a page that embeds a model, with taps,
   motions, expressions, lip sync and a Microphone button. Run `npm run build:lib` and
-  `npm run example:embed`, then open the printed URL. It shows DeepSeek-chan
-  from `assets/models/DeepSeek/` (see the README), or `?model=<URL>`.
+  `npm run example:embed`, then open the printed URL. It shows Rosette from `samples/rosette/` by default.
+  Pass `?model=<URL>` to load another model.
 - `examples/pixi/index.html`: a model in a PixiJS scene, swaying and fading
   in a container behind a Pixi frame, with taps, motions and expressions.
   Run `npm run build:lib` and `npm run example:pixi`, then open the printed
-  URL (it takes PixiJS from `node_modules/`).
-- `examples/node/evaluate.mjs`: headless evaluation in Node. Run
+  URL (it takes PixiJS from `node_modules/`). It also defaults to Rosette and
+  accepts `?model=<URL>`.
+- `examples/node/evaluate.mjs`: headless evaluation in Node. It plays Rosette’s
+  head turn when run with no arguments from the repository root. Run
   `npm run build:lib` and `npm run example:node` (or `node
   examples/node/evaluate.mjs <model> [motion] --seconds 3 --out result.json`).

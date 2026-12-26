@@ -17,3 +17,10 @@ export const HAVE_DEEPSEEK = found !== null;
 export const DEEPSEEK_SETTINGS = join(DEEPSEEK, "大肥鱼.model3.json");
 /** Why tests that need the model are skipped. */
 export const DEEPSEEK_MISSING = DEEPSEEK_HOWTO;
+
+/** The examples start with Rosette. Tests for DeepSeek-chan request it explicitly. */
+export function deepseekExample(base: string, example: "embed" | "pixi" = "embed"): string {
+  const url = new URL(`examples/${example}/index.html`, base);
+  url.searchParams.set("model", "/models/DeepSeek/大肥鱼.model3.json");
+  return url.href;
+}
