@@ -21,6 +21,10 @@ head into a crooked smile. Switch between them while playing a motion to
 see the light move with her face. Each expression keeps the blink and lip
 sync controls active. The earlier red-eyed DeathStare is now **Crimson**.
 
+The viewer and examples start Rosette with the physics at rest. In a
+custom MochiView, use `runtime: { animation: { settle: true } }` so the
+hair, eyelids and skirt start in place before the first movement.
+
 The folder contains a version 4 `.moc3`, two 4096 × 4096 textures, display
 names, physics, ten motions and fifteen expressions, including Ornaments.
 The rig has 135 parameters and 203 drawables. It uses the EyeBlink and LipSync groups

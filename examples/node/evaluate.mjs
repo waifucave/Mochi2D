@@ -35,7 +35,7 @@ const motion = positionals[1] ?? (positionals[0] ? undefined : fallback[1]);
 
 const model = await loadModelFromDisk(path, {
   // A fixed random sequence makes eye blinks (and idle motion choices) repeatable.
-  animation: { random: mulberry32(1) },
+  animation: { random: mulberry32(1), settle: path === DEFAULT[0][0] },
 });
 console.log(
   `${model.settingsPath}: ${model.parameters.length} parameters, ${model.model.meshes.ids.length} drawables, ` +

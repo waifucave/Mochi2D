@@ -57,7 +57,10 @@
       const url = requested ?? "../../models/samples/rosette/Rosette.model3.json";
 
       const canvas = document.getElementById("model");
-      const view = new MochiView(canvas, { look: "follow" });
+      const view = new MochiView(canvas, {
+        look: "follow",
+        runtime: { animation: { settle: requested === null } },
+      });
       const model = await view.load(url).catch((e) => {
         // A missing model gets the hint; a refused or damaged one, its error's name and message.
         const missing = e.name === "FileNotFoundError" || /\b404\b|not found/i.test(e.message);

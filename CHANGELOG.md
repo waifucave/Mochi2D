@@ -25,6 +25,7 @@ internal and can change in any release.
 - **Rosette** has three expressions with moving light and shadow.
   DeathStare has violet irises, HollowShock has a blue glow and Lunatic
   has a tilted grin. The original red-eyed stare is now called Crimson.
+  The viewer and examples settle Rosette’s physics before her first frame.
 - **README** now shows the viewer and seven close-ups rendered in Mochi2D.
 
 ## 0.24.1

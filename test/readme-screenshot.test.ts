@@ -52,11 +52,13 @@ describe.skipIf(!available)("the README's viewer screenshot (headless Chromium)"
     await server?.close();
   }, 60000);
 
-  it("opens the sample in one click and draws the portrait and four expressions", async () => {
+  it("opens the sample in one click and draws the resting portrait and both expression strips", async () => {
     await page.waitForSelector("#sample-offer:not([hidden])", { timeout: 30000 });
     expect(await page.evaluate("document.getElementById('open-sample').textContent")).toContain(
       "Rosette",
     );
+    // Keep the first physics steps under test control.
+    await page.evaluate("window.mochi2dViewer.stage.stop()");
     await page.click("#open-sample");
     await page.waitForFunction(
       "/Rosette\\.model3\\.json: moc3 v4|failed/.test(document.getElementById('status').textContent)",
@@ -68,12 +70,28 @@ describe.skipIf(!available)("the README's viewer screenshot (headless Chromium)"
     );
     expect(await page.evaluate("document.getElementById('sample-offer').hidden")).toBe(true);
     expect(await page.evaluate("document.getElementById('show-hit-areas').checked")).toBe(false);
+    // A cold start gave the jaw, eyelids and skirt an impulse on the second frame.
+    const impulse = await page.evaluate<number>(`(() => {
+      const rt = window.mochi2dViewer.model.runtime;
+      for (const e of ["idle", "eyeBlink", "breath", "look"]) rt.setEffect(e, false);
+      rt.stopMotions();
+      rt.resetParameters();
+      rt.setEffect("physics", true);
+      rt.update(0);
+      let peak = 0;
+      for (let frame = 0; frame < 6; frame++) {
+        rt.update(1 / 60);
+        for (const id of ["ParamJawSoft", "ParamEyeSoftL", "ParamPleat"])
+          peak = Math.max(peak, Math.abs(rt.getParameter(id)));
+      }
+      return peak;
+    })()`);
+    expect(impulse).toBeLessThan(0.0001);
     // Pause on the original portrait with its ornaments. Use the viewer's own
     // display controls, camera and expression player. Capture the full page.
     await page.evaluate(`(async () => {
       const { stage, model } = window.mochi2dViewer;
       const rt = model.runtime, canvas = stage.canvas;
-      stage.stop();
       document.getElementById("play-toggle").click();
       document.getElementById("show-fps").click();
       const bg = document.getElementById("bg-color");
