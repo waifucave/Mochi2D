@@ -10,12 +10,20 @@ distributed under the [MIT License](rosette/LICENSE.txt).
 
 Run `npm run dev` and [open Rosette](http://localhost:5173/?model=samples/rosette/Rosette.model3.json).
 Double-click a file in **Resources** to play it. Try **HeadTurn** under
-**Motions › Turn**, then **Glare** or **DeathStare** under **Expressions**.
+**Motions › Turn**, then **Glare** or **Crimson** under **Expressions**.
 **Ornaments** adds the floating bow, chains and hearts.
 
+![DeathStare, HollowShock and Lunatic on Rosette](../docs/images/rosette-lighting.png)
+
+From left to right, **DeathStare** has glowing violet rings, **HollowShock**
+raises the lower eyelids around pale blue irises, and **Lunatic** tilts her
+head into a crooked smile. Switch between them while playing a motion to
+see the light move with her face. Each expression keeps the blink and lip
+sync controls active. The earlier red-eyed DeathStare is now **Crimson**.
+
 The folder contains a version 4 `.moc3`, two 4096 × 4096 textures, display
-names, physics, ten motions and twelve expressions. The rig has 131
-parameters and 165 drawables. It uses the EyeBlink and LipSync groups
+names, physics, ten motions and fifteen expressions, including Ornaments.
+The rig has 135 parameters and 203 drawables. It uses the EyeBlink and LipSync groups
 and has four hit areas. The 5120 × 4096 canvas leaves room for movement
 around the portrait. The viewer fits the pose above its playback controls.
 

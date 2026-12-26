@@ -242,9 +242,29 @@
       "Name": "Glare • eyelids and brows"
     },
     {
+      "Id": "ParamCrimson",
+      "GroupId": "ParamGroupFace",
+      "Name": "Crimson • ruby glare"
+    },
+    {
+      "Id": "ParamAlarm",
+      "GroupId": "ParamGroupFace",
+      "Name": "Wide eyes • reveal"
+    },
+    {
       "Id": "ParamDeathStare",
       "GroupId": "ParamGroupFace",
-      "Name": "Death stare • eyes and shadow"
+      "Name": "Death stare • violet spiral"
+    },
+    {
+      "Id": "ParamHollowShock",
+      "GroupId": "ParamGroupFace",
+      "Name": "Hollow shock • frost"
+    },
+    {
+      "Id": "ParamLunatic",
+      "GroupId": "ParamGroupFace",
+      "Name": "Lunatic • split light"
     },
     {
       "Id": "ParamBodyAngleX",

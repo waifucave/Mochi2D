@@ -6,7 +6,7 @@
     {
       "Id": "ParamAnger",
       "Value": 1,
-      "Blend": "Overwrite"
+      "Blend": "Add"
     },
     {
       "Id": "ParamBrowLAngle",

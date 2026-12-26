@@ -50,8 +50,20 @@
         "File": "expressions/Glare.exp3.json"
       },
       {
+        "Name": "Crimson",
+        "File": "expressions/Crimson.exp3.json"
+      },
+      {
         "Name": "DeathStare",
         "File": "expressions/DeathStare.exp3.json"
+      },
+      {
+        "Name": "HollowShock",
+        "File": "expressions/HollowShock.exp3.json"
+      },
+      {
+        "Name": "Lunatic",
+        "File": "expressions/Lunatic.exp3.json"
       },
       {
         "Name": "Ornaments",
