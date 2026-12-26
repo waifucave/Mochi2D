@@ -14,6 +14,16 @@ internal and can change in any release.
 - [docs/migration.md](docs/migration.md) lists the renames, removals and
   changed behavior since 0.10.0.
 
+## Unreleased
+
+- **Viewer and examples** now offer Rosette as the default sample. Her
+  [MIT-licensed model and artwork](samples/README.md) include ten motions,
+  twelve expressions and physics. The viewer fits her portrait above the
+  playback controls. Mochi remains available from **File › Models…**.
+- Turning off **Display › Frame rate** also hides the performance counters
+  in the playback bar for a clean view.
+- **README** now shows the viewer and four close-ups rendered in Mochi2D.
+
 ## 0.24.1
 
 A fix: a file past its cap is reported as what it is everywhere. No API

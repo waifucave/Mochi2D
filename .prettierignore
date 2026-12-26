@@ -8,5 +8,6 @@ package-lock.json
 *.txt
 cleanroom
 *.md
-# Copied unchanged from the sample model's source
+# Preserve exported sample files as supplied
 samples/mochi
+samples/rosette

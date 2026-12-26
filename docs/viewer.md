@@ -9,7 +9,7 @@ and the model file itself. It works on desktop browsers and on phones
 
 | Command                                   | What you get                                                                                                     |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `npm run dev`                             | The viewer with hot reload at http://localhost:5173/. Models from `assets/models/` (for example DeepSeek-chan in `assets/models/DeepSeek/`, see the README) appear in **File › Models…**. |
+| `npm run dev`                             | The viewer with hot reload at http://localhost:5173/. Open Rosette on the stage. **File › Models…** also lists Mochi and any models in `assets/models/`. |
 | `npm run build` then `npm run viewer`     | The built viewer at http://127.0.0.1:5174/, with the same Models menu.                                           |
 | `npm run viewer -- --host 0.0.0.0`        | The same, reachable from other devices on your network (open `http://<this computer's address>:5174/` on a phone). |
 | `npm run build:static`                    | A self-contained copy in `dist/viewer/` for any static file server (below).                                      |
@@ -63,10 +63,13 @@ Escape or a click elsewhere closes a menu.
 - **File › Load URL** opens the URL of a `*.model3.json` file or of a
   `.zip`. The server must allow the request (same origin, or CORS).
 - **File › Models…** lists the models in `models/index.json` next to the
-  page: the development servers list `assets/models/` and the sample model
-  in `samples/`, and a static build lists the folders copied into it.
-- With no model open, the stage offers the sample model «Mochi»
-  (`samples/mochi/`) in one click, when the Models list has it.
+  page. The development servers list `assets/models/` and both models in
+  `samples/`. A static build lists the folders copied into it.
+- With no model open, the stage offers [Rosette](../samples/README.md)
+  when available, or Mochi if only that sample is bundled. Click the
+  portrait to load Rosette. The viewer fits her above the playback bar
+  until you pan or zoom. Double-click the stage to restore this framing.
+  To see the hit area outlines on Rosette, turn on **Display › Hit areas**.
 - **File › Open recent** lists the last models opened by URL or from the
   Models list. A folder or zip opened from your disk can't be reopened by
   the page, so it isn't listed.
@@ -74,7 +77,7 @@ Escape or a click elsewhere closes a menu.
   `.moc3` files compares them. Dropping motion, expression or WAV files adds
   them to the open model, as **File › Add files…** does.
 - `?model=<path or URL>` opens a model when the page loads: a path from the
-  Models list (`?model=samples/mochi/mochi.model3.json`) or a URL.
+  Models list (`?model=samples/rosette/Rosette.model3.json`) or a URL.
 
 ## Resources
 
@@ -219,7 +222,8 @@ button downloads that file alone.
   settings.
 - **The event and frame-rate displays**: a motion's events appear over the
   model for a few seconds as they fire; the frame rate shows in the corner.
-  **Display › Events** and **Display › Frame rate** hide them.
+  **Display › Events** and **Display › Frame rate** hide them. Turning off
+  **Frame rate** also hides the playback bar's performance counters.
 - **The physics summary**: select the physics file.
 
 ## Lip sync
@@ -327,8 +331,8 @@ do (see Microphone lip sync above).
 ```sh
 # dist/viewer/: index.html + assets/
 npm run build:static
-# also copies assets/models/DeepSeek/ into dist/viewer/models/DeepSeek/
-npm run build:static -- --models assets/models/DeepSeek
+# also copies samples/rosette/ into dist/viewer/models/rosette/
+npm run build:static -- --models samples/rosette
 npm run build:static -- --out site --models path/to/MyModel --models path/to/Other
 ```
 
@@ -336,13 +340,12 @@ The output uses relative URLs, so any static server can host it, in any
 directory. Try it locally:
 
 ```sh
-npm run build:static -- --models assets/models/DeepSeek
+npm run build:static -- --models samples/rosette
 python3 -m http.server -d dist/viewer 8080
 ```
 
-Then open http://localhost:8080/ and pick DeepSeek-chan from **File ›
-Models…**, or open http://localhost:8080/?model=DeepSeek/大肥鱼.model3.json
-directly.
+Open http://localhost:8080/ and click the Rosette portrait, or open
+http://localhost:8080/?model=rosette/Rosette.model3.json directly.
 Another static server works as well, for example `npx serve dist/viewer`,
 which prints its own address.
 

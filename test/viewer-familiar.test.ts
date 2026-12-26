@@ -347,10 +347,11 @@ describe.skipIf(!available)("the viewer's layout and tools (headless Chromium)",
         () => [
           document.getElementById("event-display")!.hidden,
           document.getElementById("fps-display")!.hidden,
+          document.getElementById("frame-stats")!.hidden,
         ],
         undefined,
       ),
-    ).toEqual([true, true]);
+    ).toEqual([true, true, true]);
     await page.click("#show-events");
     await page.click("#show-fps");
     await page.keyboard.press("Escape");

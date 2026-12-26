@@ -6,6 +6,8 @@
  * and the PNG's SHA-256 on the rasterizer that captured it. Run with
  * MOCHI2D_UPDATE_IMAGES=1 to capture it again.
  *
+ * The same reference check covers Rosette, the viewer's default, with
+ * framing for the portrait in its padded canvas. See sample-rosette.test.ts.
  * The render needs `npm run build` and the pre-installed Playwright; it is
  * skipped otherwise.
  */
@@ -21,7 +23,7 @@ import { listModelFiles } from "../tools/lib/model-roots.js";
 
 const root = resolve(__dirname, "..");
 const SETTINGS = join(root, "samples", "mochi", "mochi.model3.json");
-const GOLDEN = join(root, "test", "golden", "mochi-render.json");
+const ROSETTE = join(root, "samples", "rosette", "Rosette.model3.json");
 const UPDATE = process.env.MOCHI2D_UPDATE_IMAGES === "1";
 
 let canRender = existsSync(join(root, "dist", "web", "harness.html"));
@@ -31,7 +33,7 @@ try {
   canRender = false;
 }
 
-interface MochiGolden {
+interface SampleGolden {
   renderer: string;
   width: number;
   height: number;
@@ -83,32 +85,39 @@ describe("the sample model «Mochi»", () => {
     expect(rt.getParameter("ParamHairFront")).not.toBe(hair);
   });
 
-  it("is listed for the viewer's Models menu and its one-click offer", () => {
+  it("is still listed for the viewer's Models menu", () => {
     expect(listModelFiles(root)).toContain("samples/mochi/mochi.model3.json");
   });
+});
 
-  describe.skipIf(!canRender)("its reference render (headless Chromium)", () => {
-    let renderer: NodeRenderer;
-    beforeAll(async () => {
-      renderer = await NodeRenderer.open();
-    }, 120000);
-    afterAll(async () => {
-      await renderer?.close();
-    });
+describe.skipIf(!canRender)("sample reference renders (headless Chromium)", () => {
+  let renderer: NodeRenderer;
+  beforeAll(async () => {
+    renderer = await NodeRenderer.open();
+  }, 120000);
+  afterAll(async () => {
+    await renderer?.close();
+  });
 
-    it("draws the model and matches test/golden/mochi-render.json", async () => {
+  it.each([
+    { name: "mochi", settings: SETTINGS, view: undefined },
+    { name: "rosette", settings: ROSETTE, view: { x: 0, y: -1 / 16, pixelsPerUnit: 310 } },
+  ])(
+    "draws $name and matches its reference PNG",
+    async ({ name, settings, view }) => {
+      const file = join(root, "test", "golden", name + "-render.json");
       const width = 384;
       const height = 512;
-      const r = await renderer.render(SETTINGS, { width, height });
+      const r = await renderer.render(settings, { width, height, ...(view && { view }) });
       const img = decodePng(r.png);
       let nonBackground = 0;
       for (let i = 3; i < img.data.length; i += 4) if (img.data[i]! > 0) nonBackground++;
       const sha256 = createHash("sha256").update(r.png).digest("hex");
       if (UPDATE) {
-        const golden: MochiGolden = { renderer: r.renderer, width, height, nonBackground, sha256 };
-        writeFileSync(GOLDEN, JSON.stringify(golden, null, 2) + "\n");
+        const golden: SampleGolden = { renderer: r.renderer, width, height, nonBackground, sha256 };
+        writeFileSync(file, JSON.stringify(golden, null, 2) + "\n");
       }
-      const golden = JSON.parse(readFileSync(GOLDEN, "utf8")) as MochiGolden;
+      const golden = JSON.parse(readFileSync(file, "utf8")) as SampleGolden;
       expect([img.width, img.height]).toEqual([golden.width, golden.height]);
       // A real picture: a good part of the image, about as much as captured.
       expect(nonBackground).toBeGreaterThan(0.1 * width * height);
@@ -116,6 +125,7 @@ describe("the sample model «Mochi»", () => {
         0.005 * width * height,
       );
       if (r.renderer === golden.renderer) expect(sha256).toBe(golden.sha256);
-    }, 120000);
-  });
+    },
+    120000,
+  );
 });

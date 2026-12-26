@@ -11,7 +11,7 @@ import { startStaticServer, type RunningServer } from "../tools/lib/static-serve
 import { launchChromium, loadPlaywright } from "../tools/lib/browser.js";
 import type { Browser, Page } from "../tools/lib/playwright-types.js";
 import { decodePng } from "../tools/lib/png.js";
-import { DEEPSEEK, HAVE_DEEPSEEK } from "./support/deepseek.js";
+import { DEEPSEEK, HAVE_DEEPSEEK, deepseekExample } from "./support/deepseek.js";
 
 const root = resolve(__dirname, "..");
 // DeepSeek-chan (assets/models/DeepSeek/) is needed too.
@@ -39,7 +39,7 @@ describe.skipIf(!available)("items in a MochiView (headless Chromium)", () => {
     page = await browser.newPage({ viewport: { width: 600, height: 600 } });
     page.on("pageerror", (e) => errors.push(e.message));
     // Any page of the repository will do: the test builds its own view.
-    await page.goto(new URL("examples/embed/index.html", server.url).href, { waitUntil: "load" });
+    await page.goto(deepseekExample(server.url), { waitUntil: "load" });
     await page.waitForFunction("window.mochi2dExample !== undefined", undefined, {
       timeout: 120000,
     });

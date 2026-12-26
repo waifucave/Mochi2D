@@ -14,9 +14,10 @@ const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: { seconds: { type: "string", default: "3" }, out: { type: "string" } },
 });
-// By default DeepSeek-chan, from assets/models/DeepSeek/ (see the README for where to get it),
-// else the sample model «Mochi» in samples/mochi/; each with one of its motions.
+// Try the bundled sample and its head turn first. Keep the older fallbacks
+// for checkouts that only have those models.
 const DEFAULT = [
+  ["samples/rosette/Rosette.model3.json", "motions/HeadTurn.motion3.json"],
   ["assets/models/DeepSeek/大肥鱼.model3.json", "Animation/脱捕.motion3.json"],
   ["DeepSeek/大肥鱼.model3.json", "Animation/脱捕.motion3.json"],
   ["samples/mochi/mochi.model3.json", "motions/idle.motion3.json"],
@@ -26,7 +27,7 @@ const path = positionals[0] ?? fallback?.[0];
 if (!path) {
   console.error(
     "Give a model (a *.model3.json, a folder or a zip), or run this from the repository's " +
-      "folder, which has the sample model in samples/mochi/.",
+      "folder, which has the sample model in samples/rosette/.",
   );
   process.exit(1);
 }

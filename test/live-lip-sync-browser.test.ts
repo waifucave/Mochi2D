@@ -21,7 +21,7 @@ import { join, resolve } from "node:path";
 import { startStaticServer, type RunningServer } from "../tools/lib/static-server.js";
 import { CHROMIUM_MEDIA_ARGS, launchChromium, loadPlaywright } from "../tools/lib/browser.js";
 import type { Browser, Page } from "../tools/lib/playwright-types.js";
-import { DEEPSEEK, HAVE_DEEPSEEK } from "./support/deepseek.js";
+import { DEEPSEEK, HAVE_DEEPSEEK, deepseekExample } from "./support/deepseek.js";
 import { GENERATED_MICROPHONE } from "./support/generated-microphone.js";
 
 const root = resolve(__dirname, "..");
@@ -102,7 +102,7 @@ describe.skipIf(!available)("live lip sync in the library (headless Chromium)", 
     page = await browser.newPage({ viewport: { width: 600, height: 600 } });
     await page.addInitScript(GENERATED_MICROPHONE);
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto(new URL("examples/embed/index.html", server.url).href, { waitUntil: "load" });
+    await page.goto(deepseekExample(server.url), { waitUntil: "load" });
     await page.waitForFunction("window.mochi2dExample !== undefined", undefined, {
       timeout: 120000,
     });
@@ -418,7 +418,7 @@ describe.skipIf(!available)("live lip sync in the library (headless Chromium)", 
     const insecure = await browser.newPage({ viewport: { width: 400, height: 400 } });
     try {
       const port = new URL(server.url).port;
-      await insecure.goto(`http://mochi2d.lan:${port}/examples/embed/index.html`, {
+      await insecure.goto(deepseekExample(`http://mochi2d.lan:${port}/`), {
         waitUntil: "load",
       });
       await insecure.waitForFunction("window.mochi2dExample !== undefined", undefined, {

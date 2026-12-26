@@ -16,7 +16,7 @@ import { join, relative, resolve } from "node:path";
 import { startStaticServer, type RunningServer } from "../tools/lib/static-server.js";
 import { launchChromium, loadPlaywright } from "../tools/lib/browser.js";
 import type { Browser, Page } from "../tools/lib/playwright-types.js";
-import { DEEPSEEK_SETTINGS, HAVE_DEEPSEEK } from "./support/deepseek.js";
+import { DEEPSEEK_SETTINGS, HAVE_DEEPSEEK, deepseekExample } from "./support/deepseek.js";
 
 const root = resolve(__dirname, "..");
 let available =
@@ -348,7 +348,7 @@ describe.skipIf(!available)("mochi2d/pixi (headless Chromium, PixiJS v8)", () =>
     const example = await browser.newPage({ viewport: { width: 800, height: 900 } });
     const pageErrors: string[] = [];
     example.on("pageerror", (e) => pageErrors.push(e.message));
-    await example.goto(new URL("examples/pixi/index.html", server.url).href, { waitUntil: "load" });
+    await example.goto(deepseekExample(server.url, "pixi"), { waitUntil: "load" });
     await example.waitForFunction("window.mochi2dExample !== undefined", undefined, {
       timeout: 120000,
     });

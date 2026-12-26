@@ -16,7 +16,7 @@ import type { Browser, Page } from "../tools/lib/playwright-types.js";
 import { decodePng } from "../tools/lib/png.js";
 import { wav16 } from "./support/anim.js";
 import { buildZip } from "./support/zip-writer.js";
-import { DEEPSEEK, HAVE_DEEPSEEK } from "./support/deepseek.js";
+import { DEEPSEEK, HAVE_DEEPSEEK, deepseekExample } from "./support/deepseek.js";
 import { Synth } from "./support/synth.js";
 
 const root = resolve(__dirname, "..");
@@ -53,7 +53,7 @@ describe.skipIf(!available)("library in the browser (embed example)", () => {
     browser = await launchChromium(CHROMIUM_MEDIA_ARGS);
     page = await browser.newPage({ viewport: { width: 900, height: 900 } });
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto(new URL("examples/embed/index.html", server.url).href, { waitUntil: "load" });
+    await page.goto(deepseekExample(server.url), { waitUntil: "load" });
     await page.waitForFunction("window.mochi2dExample !== undefined", undefined, {
       timeout: 120000,
     });

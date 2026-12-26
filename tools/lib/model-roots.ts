@@ -13,7 +13,7 @@ import { join, resolve, sep } from "node:path";
 /**
  * Model folders at the repository root whose terms allow them there. They
  * are listed in the viewer's Models menu when a checkout has them:
- * `samples/` (the sample model «Mochi», MIT) and, in older checkouts,
+ * `samples/` (Rosette and Mochi, both MIT) and, in older checkouts,
  * `DeepSeek/` (its home is now `assets/models/DeepSeek/`). Add a folder here
  * only for a model whose license allows it in the repository.
  */

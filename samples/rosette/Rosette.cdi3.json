@@ -1,0 +1,823 @@
+{
+  "Version": 3,
+  "Parameters": [
+    {
+      "Id": "ParamAngleX",
+      "GroupId": "ParamGroupHead",
+      "Name": "Head turn"
+    },
+    {
+      "Id": "ParamAngleY",
+      "GroupId": "ParamGroupHead",
+      "Name": "Chin lift"
+    },
+    {
+      "Id": "ParamAngleZ",
+      "GroupId": "ParamGroupHead",
+      "Name": "Head roll"
+    },
+    {
+      "Id": "ParamEyeLOpen",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Open • L"
+    },
+    {
+      "Id": "ParamEyeLSmile",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Smile • L"
+    },
+    {
+      "Id": "ParamEyeLSquint",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Squint • L"
+    },
+    {
+      "Id": "ParamEyeROpen",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Open • R"
+    },
+    {
+      "Id": "ParamEyeRSmile",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Smile • R"
+    },
+    {
+      "Id": "ParamEyeRSquint",
+      "GroupId": "ParamGroupEyes",
+      "Name": "Squint • R"
+    },
+    {
+      "Id": "ParamEyeBallX",
+      "GroupId": "ParamGroupEyeBall",
+      "Name": "Look left / right"
+    },
+    {
+      "Id": "ParamEyeBallY",
+      "GroupId": "ParamGroupEyeBall",
+      "Name": "Look up / down"
+    },
+    {
+      "Id": "ParamEyeBallForm",
+      "GroupId": "ParamGroupEyeBall",
+      "Name": "Iris size"
+    },
+    {
+      "Id": "ParamEyeLight",
+      "GroupId": "ParamGroupEyeBall",
+      "Name": "Catchlight"
+    },
+    {
+      "Id": "ParamPupilX",
+      "GroupId": "ParamGroupEyeBall",
+      "Name": "Iris drift"
+    },
+    {
+      "Id": "ParamPupilY",
+      "GroupId": "ParamGroupEyeBall",
+      "Name": "Iris lift"
+    },
+    {
+      "Id": "ParamConvergence",
+      "GroupId": "ParamGroupEyeBall",
+      "Name": "Near focus"
+    },
+    {
+      "Id": "ParamBrowInnerUp",
+      "GroupId": "ParamGroupBrows",
+      "Name": "Inner brow"
+    },
+    {
+      "Id": "ParamBrowLY",
+      "GroupId": "ParamGroupBrows",
+      "Name": "Lift • L"
+    },
+    {
+      "Id": "ParamBrowLX",
+      "GroupId": "ParamGroupBrows",
+      "Name": "Distance • L"
+    },
+    {
+      "Id": "ParamBrowLAngle",
+      "GroupId": "ParamGroupBrows",
+      "Name": "Tilt • L"
+    },
+    {
+      "Id": "ParamBrowLForm",
+      "GroupId": "ParamGroupBrows",
+      "Name": "Arch • L"
+    },
+    {
+      "Id": "ParamBrowRY",
+      "GroupId": "ParamGroupBrows",
+      "Name": "Lift • R"
+    },
+    {
+      "Id": "ParamBrowRX",
+      "GroupId": "ParamGroupBrows",
+      "Name": "Distance • R"
+    },
+    {
+      "Id": "ParamBrowRAngle",
+      "GroupId": "ParamGroupBrows",
+      "Name": "Tilt • R"
+    },
+    {
+      "Id": "ParamBrowRForm",
+      "GroupId": "ParamGroupBrows",
+      "Name": "Arch • R"
+    },
+    {
+      "Id": "ParamMouthOpenY",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Mouth open"
+    },
+    {
+      "Id": "ParamMouthForm",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Frown / smile"
+    },
+    {
+      "Id": "ParamMouthX",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Lateral shift"
+    },
+    {
+      "Id": "ParamMouthPucker",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Rounded vowels"
+    },
+    {
+      "Id": "ParamMouthDepth",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Lip depth"
+    },
+    {
+      "Id": "ParamMouthTeeth",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Show teeth"
+    },
+    {
+      "Id": "ParamMouthCornerL",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Lip corner • L"
+    },
+    {
+      "Id": "ParamMouthCornerR",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Lip corner • R"
+    },
+    {
+      "Id": "ParamMouthUpper",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Upper lip roll"
+    },
+    {
+      "Id": "ParamMouthLower",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Lower lip roll"
+    },
+    {
+      "Id": "ParamMouthPress",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Lip press"
+    },
+    {
+      "Id": "ParamMouthFunnel",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Round and part"
+    },
+    {
+      "Id": "ParamJawOpen",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Lower jaw"
+    },
+    {
+      "Id": "ParamTongueY",
+      "GroupId": "ParamGroupMouth",
+      "Name": "Tongue rise"
+    },
+    {
+      "Id": "ParamA",
+      "GroupId": "ParamGroupVowels",
+      "Name": "Vowel • A"
+    },
+    {
+      "Id": "ParamI",
+      "GroupId": "ParamGroupVowels",
+      "Name": "Vowel • I"
+    },
+    {
+      "Id": "ParamU",
+      "GroupId": "ParamGroupVowels",
+      "Name": "Vowel • U"
+    },
+    {
+      "Id": "ParamE",
+      "GroupId": "ParamGroupVowels",
+      "Name": "Vowel • E"
+    },
+    {
+      "Id": "ParamO",
+      "GroupId": "ParamGroupVowels",
+      "Name": "Vowel • O"
+    },
+    {
+      "Id": "ParamCheek",
+      "GroupId": "ParamGroupFace",
+      "Name": "Rosy cheeks"
+    },
+    {
+      "Id": "ParamHeartEyes",
+      "GroupId": "ParamGroupFace",
+      "Name": "Heart pupils"
+    },
+    {
+      "Id": "ParamCheekPuff",
+      "GroupId": "ParamGroupFace",
+      "Name": "Puff cheeks"
+    },
+    {
+      "Id": "ParamAnger",
+      "GroupId": "ParamGroupFace",
+      "Name": "Glare • eyelids and brows"
+    },
+    {
+      "Id": "ParamDeathStare",
+      "GroupId": "ParamGroupFace",
+      "Name": "Death stare • eyes and shadow"
+    },
+    {
+      "Id": "ParamBodyAngleX",
+      "GroupId": "ParamGroupBody",
+      "Name": "Torso turn"
+    },
+    {
+      "Id": "ParamBodyAngleY",
+      "GroupId": "ParamGroupBody",
+      "Name": "Torso lift"
+    },
+    {
+      "Id": "ParamBodyAngleZ",
+      "GroupId": "ParamGroupBody",
+      "Name": "Lean"
+    },
+    {
+      "Id": "ParamBreath",
+      "GroupId": "ParamGroupBody",
+      "Name": "Inhale"
+    },
+    {
+      "Id": "ParamShoulderY",
+      "GroupId": "ParamGroupBody",
+      "Name": "Shoulder lift"
+    },
+    {
+      "Id": "ParamShoulderZ",
+      "GroupId": "ParamGroupBody",
+      "Name": "Shoulder line"
+    },
+    {
+      "Id": "ParamWeightX",
+      "GroupId": "ParamGroupBody",
+      "Name": "Weight on hips"
+    },
+    {
+      "Id": "ParamLean",
+      "GroupId": "ParamGroupBody",
+      "Name": "Forward lean"
+    },
+    {
+      "Id": "ParamHands",
+      "GroupId": "ParamGroupBody",
+      "Name": "Clasp shift"
+    },
+    {
+      "Id": "ParamElbowL",
+      "GroupId": "ParamGroupBody",
+      "Name": "Elbow • L"
+    },
+    {
+      "Id": "ParamElbowR",
+      "GroupId": "ParamGroupBody",
+      "Name": "Elbow • R"
+    },
+    {
+      "Id": "ParamWind",
+      "GroupId": "ParamGroupBody",
+      "Name": "Breeze"
+    },
+    {
+      "Id": "ParamSway",
+      "GroupId": "ParamGroupFollow",
+      "Name": "Upper body"
+    },
+    {
+      "Id": "ParamRecoil",
+      "GroupId": "ParamGroupFollow",
+      "Name": "Vertical settle"
+    },
+    {
+      "Id": "ParamClasp",
+      "GroupId": "ParamGroupFollow",
+      "Name": "Joined wrists"
+    },
+    {
+      "Id": "ParamPleat",
+      "GroupId": "ParamGroupFollow",
+      "Name": "Hem bounce"
+    },
+    {
+      "Id": "ParamLipSoft",
+      "GroupId": "ParamGroupFollow",
+      "Name": "Lip settle"
+    },
+    {
+      "Id": "ParamCornerSoft",
+      "GroupId": "ParamGroupFollow",
+      "Name": "Smile settle"
+    },
+    {
+      "Id": "ParamJawSoft",
+      "GroupId": "ParamGroupFollow",
+      "Name": "Jaw settle"
+    },
+    {
+      "Id": "ParamFaceSoft",
+      "GroupId": "ParamGroupFollow",
+      "Name": "Face • vertical"
+    },
+    {
+      "Id": "ParamGlintL",
+      "GroupId": "ParamGroupFollow",
+      "Name": "Iris light • L"
+    },
+    {
+      "Id": "ParamEyeSoftL",
+      "GroupId": "ParamGroupFollow",
+      "Name": "Lid settle • L"
+    },
+    {
+      "Id": "ParamLashBendL",
+      "GroupId": "ParamGroupFollow",
+      "Name": "Lash tips • L"
+    },
+    {
+      "Id": "ParamBrowSoftL",
+      "GroupId": "ParamGroupFollow",
+      "Name": "Brow settle • L"
+    },
+    {
+      "Id": "ParamGlintR",
+      "GroupId": "ParamGroupFollow",
+      "Name": "Iris light • R"
+    },
+    {
+      "Id": "ParamEyeSoftR",
+      "GroupId": "ParamGroupFollow",
+      "Name": "Lid settle • R"
+    },
+    {
+      "Id": "ParamLashBendR",
+      "GroupId": "ParamGroupFollow",
+      "Name": "Lash tips • R"
+    },
+    {
+      "Id": "ParamBrowSoftR",
+      "GroupId": "ParamGroupFollow",
+      "Name": "Brow settle • R"
+    },
+    {
+      "Id": "ParamHairFront",
+      "GroupId": "ParamGroupHair",
+      "Name": "Fringe"
+    },
+    {
+      "Id": "ParamHairBounce",
+      "GroupId": "ParamGroupHair",
+      "Name": "Crown lift"
+    },
+    {
+      "Id": "ParamHairSide",
+      "GroupId": "ParamGroupHair",
+      "Name": "Front locks"
+    },
+    {
+      "Id": "ParamHairTipL",
+      "GroupId": "ParamGroupHair",
+      "Name": "Lock tips • L"
+    },
+    {
+      "Id": "ParamHairTipR",
+      "GroupId": "ParamGroupHair",
+      "Name": "Lock tips • R"
+    },
+    {
+      "Id": "ParamHairFloat",
+      "GroupId": "ParamGroupHair",
+      "Name": "Air & rebound"
+    },
+    {
+      "Id": "ParamHairBack",
+      "GroupId": "ParamGroupHair",
+      "Name": "Back length"
+    },
+    {
+      "Id": "ParamHairEnd",
+      "GroupId": "ParamGroupHair",
+      "Name": "Back tips"
+    },
+    {
+      "Id": "ParamFlyaway",
+      "GroupId": "ParamGroupHair",
+      "Name": "Loose strands"
+    },
+    {
+      "Id": "ParamBangA",
+      "GroupId": "ParamGroupHair",
+      "Name": "Outer fringe"
+    },
+    {
+      "Id": "ParamBangB",
+      "GroupId": "ParamGroupHair",
+      "Name": "Long fringe"
+    },
+    {
+      "Id": "ParamBangC",
+      "GroupId": "ParamGroupHair",
+      "Name": "Inner fringe"
+    },
+    {
+      "Id": "ParamBangD",
+      "GroupId": "ParamGroupHair",
+      "Name": "Centre fringe"
+    },
+    {
+      "Id": "ParamBangT",
+      "GroupId": "ParamGroupHair",
+      "Name": "Temple fringe"
+    },
+    {
+      "Id": "ParamCascadeL",
+      "GroupId": "ParamGroupHair",
+      "Name": "Side current • L"
+    },
+    {
+      "Id": "ParamTressL",
+      "GroupId": "ParamGroupHair",
+      "Name": "Rear curl • L"
+    },
+    {
+      "Id": "ParamRiseL",
+      "GroupId": "ParamGroupHair",
+      "Name": "Vertical fall • L"
+    },
+    {
+      "Id": "ParamWispL",
+      "GroupId": "ParamGroupHair",
+      "Name": "Face curl • L"
+    },
+    {
+      "Id": "ParamDriftL",
+      "GroupId": "ParamGroupHair",
+      "Name": "Flyaway tip • L"
+    },
+    {
+      "Id": "ParamCascadeR",
+      "GroupId": "ParamGroupHair",
+      "Name": "Side current • R"
+    },
+    {
+      "Id": "ParamTressR",
+      "GroupId": "ParamGroupHair",
+      "Name": "Rear curl • R"
+    },
+    {
+      "Id": "ParamRiseR",
+      "GroupId": "ParamGroupHair",
+      "Name": "Vertical fall • R"
+    },
+    {
+      "Id": "ParamWispR",
+      "GroupId": "ParamGroupHair",
+      "Name": "Face curl • R"
+    },
+    {
+      "Id": "ParamDriftR",
+      "GroupId": "ParamGroupHair",
+      "Name": "Flyaway tip • R"
+    },
+    {
+      "Id": "ParamRibbonL",
+      "GroupId": "ParamGroupAccessories",
+      "Name": "Bow tails • L"
+    },
+    {
+      "Id": "ParamRibbonR",
+      "GroupId": "ParamGroupAccessories",
+      "Name": "Bow tails • R"
+    },
+    {
+      "Id": "ParamChainL",
+      "GroupId": "ParamGroupAccessories",
+      "Name": "Chain • L"
+    },
+    {
+      "Id": "ParamChainR",
+      "GroupId": "ParamGroupAccessories",
+      "Name": "Chain • R"
+    },
+    {
+      "Id": "ParamPearlL",
+      "GroupId": "ParamGroupAccessories",
+      "Name": "Pearl drop • L"
+    },
+    {
+      "Id": "ParamPearlR",
+      "GroupId": "ParamGroupAccessories",
+      "Name": "Pearl drop • R"
+    },
+    {
+      "Id": "ParamPin",
+      "GroupId": "ParamGroupAccessories",
+      "Name": "Crosses"
+    },
+    {
+      "Id": "ParamVelvetL",
+      "GroupId": "ParamGroupAccessories",
+      "Name": "Bow lift • L"
+    },
+    {
+      "Id": "ParamPearlLightL",
+      "GroupId": "ParamGroupAccessories",
+      "Name": "Pearl reflection • L"
+    },
+    {
+      "Id": "ParamVelvetR",
+      "GroupId": "ParamGroupAccessories",
+      "Name": "Bow lift • R"
+    },
+    {
+      "Id": "ParamPearlLightR",
+      "GroupId": "ParamGroupAccessories",
+      "Name": "Pearl reflection • R"
+    },
+    {
+      "Id": "ParamMetalLight",
+      "GroupId": "ParamGroupAccessories",
+      "Name": "Silver reflection"
+    },
+    {
+      "Id": "ParamTie",
+      "GroupId": "ParamGroupFabric",
+      "Name": "Cravat"
+    },
+    {
+      "Id": "ParamTieLift",
+      "GroupId": "ParamGroupFabric",
+      "Name": "Tie lift"
+    },
+    {
+      "Id": "ParamSkirt",
+      "GroupId": "ParamGroupFabric",
+      "Name": "Skirt sway"
+    },
+    {
+      "Id": "ParamHem",
+      "GroupId": "ParamGroupFabric",
+      "Name": "Ruffles"
+    },
+    {
+      "Id": "ParamCuff",
+      "GroupId": "ParamGroupFabric",
+      "Name": "Cuff lace • L"
+    },
+    {
+      "Id": "ParamCuffR",
+      "GroupId": "ParamGroupFabric",
+      "Name": "Cuff lace • R"
+    },
+    {
+      "Id": "ParamBlouseX",
+      "GroupId": "ParamGroupFabric",
+      "Name": "Blouse • folds"
+    },
+    {
+      "Id": "ParamBlouseY",
+      "GroupId": "ParamGroupFabric",
+      "Name": "Blouse • lift"
+    },
+    {
+      "Id": "ParamLaceL",
+      "GroupId": "ParamGroupFabric",
+      "Name": "Neck lace • L"
+    },
+    {
+      "Id": "ParamLaceR",
+      "GroupId": "ParamGroupFabric",
+      "Name": "Neck lace • R"
+    },
+    {
+      "Id": "ParamGather",
+      "GroupId": "ParamGroupFabric",
+      "Name": "Waist flounce"
+    },
+    {
+      "Id": "ParamGatherY",
+      "GroupId": "ParamGroupFabric",
+      "Name": "Waist lift"
+    },
+    {
+      "Id": "ParamGoreL",
+      "GroupId": "ParamGroupFabric",
+      "Name": "Skirt panel • L"
+    },
+    {
+      "Id": "ParamGoreR",
+      "GroupId": "ParamGroupFabric",
+      "Name": "Skirt panel • R"
+    },
+    {
+      "Id": "ParamFrillL",
+      "GroupId": "ParamGroupFabric",
+      "Name": "Lower tier • L"
+    },
+    {
+      "Id": "ParamFrillR",
+      "GroupId": "ParamGroupFabric",
+      "Name": "Lower tier • R"
+    },
+    {
+      "Id": "ParamDecorations",
+      "GroupId": "ParamGroupScene",
+      "Name": "Floating ornaments"
+    },
+    {
+      "Id": "ParamOrnamentSwing",
+      "GroupId": "ParamGroupScene",
+      "Name": "Suspended bow"
+    }
+  ],
+  "ParameterGroups": [
+    {
+      "Id": "ParamGroupHead",
+      "GroupId": "",
+      "Name": "01    Head"
+    },
+    {
+      "Id": "ParamGroupEyes",
+      "GroupId": "",
+      "Name": "02    Eyelids"
+    },
+    {
+      "Id": "ParamGroupEyeBall",
+      "GroupId": "",
+      "Name": "03    Gaze"
+    },
+    {
+      "Id": "ParamGroupBrows",
+      "GroupId": "",
+      "Name": "04    Brows"
+    },
+    {
+      "Id": "ParamGroupMouth",
+      "GroupId": "",
+      "Name": "05    Voice & lips"
+    },
+    {
+      "Id": "ParamGroupVowels",
+      "GroupId": "",
+      "Name": "05b    Vowels"
+    },
+    {
+      "Id": "ParamGroupFace",
+      "GroupId": "",
+      "Name": "06    Expression"
+    },
+    {
+      "Id": "ParamGroupBody",
+      "GroupId": "",
+      "Name": "07    Body"
+    },
+    {
+      "Id": "ParamGroupFollow",
+      "GroupId": "",
+      "Name": "07b    Follow-through"
+    },
+    {
+      "Id": "ParamGroupHair",
+      "GroupId": "",
+      "Name": "08    Hair dynamics"
+    },
+    {
+      "Id": "ParamGroupAccessories",
+      "GroupId": "",
+      "Name": "09    Ribbon & pearl dynamics"
+    },
+    {
+      "Id": "ParamGroupFabric",
+      "GroupId": "",
+      "Name": "10    Fabric dynamics"
+    },
+    {
+      "Id": "ParamGroupScene",
+      "GroupId": "",
+      "Name": "11    Optional artwork"
+    }
+  ],
+  "Parts": [
+    {
+      "Id": "PartDecor",
+      "Name": "Studio • optional ornaments"
+    },
+    {
+      "Id": "PartBack",
+      "Name": "Hair • rear layers"
+    },
+    {
+      "Id": "PartSkirt",
+      "Name": "Skirt & garter trim"
+    },
+    {
+      "Id": "PartBlouse",
+      "Name": "Ivory blouse"
+    },
+    {
+      "Id": "PartNeck",
+      "Name": "Neck & jaw shade"
+    },
+    {
+      "Id": "PartCravat",
+      "Name": "Tie & pendant"
+    },
+    {
+      "Id": "PartArms",
+      "Name": "Arms"
+    },
+    {
+      "Id": "PartCuffs",
+      "Name": "Velvet cuffs"
+    },
+    {
+      "Id": "PartEars",
+      "Name": "Ears"
+    },
+    {
+      "Id": "PartFace",
+      "Name": "Face"
+    },
+    {
+      "Id": "PartEyeL",
+      "Name": "Eye • screen left"
+    },
+    {
+      "Id": "PartEyeR",
+      "Name": "Eye • screen right"
+    },
+    {
+      "Id": "PartBrow",
+      "Name": "Eyebrows"
+    },
+    {
+      "Id": "PartMouth",
+      "Name": "Mouth"
+    },
+    {
+      "Id": "PartPearls",
+      "Name": "Drop earrings"
+    },
+    {
+      "Id": "PartLocks",
+      "Name": "Hair • long locks"
+    },
+    {
+      "Id": "PartFringe",
+      "Name": "Hair • crown & fringe"
+    },
+    {
+      "Id": "PartHeaddress",
+      "Name": "Bows, chains & crosses"
+    }
+  ],
+  "CombinedParameters": [
+    [
+      "ParamAngleX",
+      "ParamAngleY"
+    ],
+    [
+      "ParamEyeBallX",
+      "ParamEyeBallY"
+    ],
+    [
+      "ParamMouthForm",
+      "ParamMouthOpenY"
+    ],
+    [
+      "ParamBodyAngleX",
+      "ParamBodyAngleY"
+    ],
+    [
+      "ParamBrowLY",
+      "ParamBrowRY"
+    ]
+  ]
+}
