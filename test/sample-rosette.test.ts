@@ -134,6 +134,41 @@ describe("Rosette", () => {
     expect(rt.warnings).toEqual([]);
   });
 
+  it("keeps Lunatic nearly upright and still follows head roll", async () => {
+    const rt = await loadModelFromDisk(join(root, settings));
+    for (const fx of ["eyeBlink", "physics", "idle", "look", "breath"] as const)
+      rt.setEffect(fx, false);
+    await rt.setExpression("Lunatic", { fadeIn: 0 });
+    // The painting already leans at zero roll. Measure the line between
+    // the two irises after deformation in model space.
+    const center = (side: string) => {
+      const index = rt.model.meshes.ids.indexOf("ArtMeshFeverIris" + side);
+      expect(rt.instance.drawableOpacity[index]).toBe(1);
+      const points = rt.instance.drawableVertices[index]!;
+      let x = 0,
+        y = 0;
+      for (let i = 0; i < points.length; i += 2) {
+        x += points[i]!;
+        y += points[i + 1]!;
+      }
+      return { x: (2 * x) / points.length, y: (2 * y) / points.length };
+    };
+    const roll = (input: number) => {
+      rt.setParameter("ParamAngleZ", input);
+      rt.update(1 / 60);
+      const l = center("L"),
+        r = center("R");
+      return (Math.atan2(l.y - r.y, r.x - l.x) * 180) / Math.PI;
+    };
+    const rest = roll(0);
+    expect(Math.abs(rest)).toBeLessThan(8);
+    expect(roll(-8)).toBeLessThan(rest - 4);
+    expect(roll(8)).toBeGreaterThan(rest + 4);
+    rt.clearExpression({ fadeOut: 0 });
+    rt.update(1 / 60);
+    expect(rt.getParameter("ParamAngleZ")).toBe(8);
+  });
+
   it("turns both ways with physics running", async () => {
     const rt = await loadModelFromDisk(join(root, settings));
     await rt.startMotion("Turn", 0);
