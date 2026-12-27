@@ -760,6 +760,10 @@ export class ModelRenderer {
    * space (rule I).
    */
   private setMask(p: Program, mask: MaskSource | null, inverted: boolean, layer = false): void {
+    // WebGL checks active samplers even when a branch skips the lookup.
+    // On a shared context, unit 1 can still hold this frame's draw target.
+    // Without a mask, point the sampler at the draw's own source texture.
+    p.u("uMask").set1i(mask ? 1 : 0);
     if (!mask) {
       p.u("uMaskMode").set1i(0);
       p.u("uMaskTex").setMatrix4(NO_MASK_MATRIX);
@@ -772,7 +776,6 @@ export class ModelRenderer {
         : glMatrices(mask.map).texture,
     );
     this.state.bindTexture(1, mask.texture);
-    p.u("uMask").set1i(1);
   }
 
   private applyBlend(mode: LegacyBlend): void {

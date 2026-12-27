@@ -26,6 +26,9 @@ internal and can change in any release.
   DeathStare has violet irises, HollowShock has a blue glow and Lunatic
   has a tilted grin. The original red-eyed stare is now called Crimson.
   The viewer and examples settle Rosette’s physics before her first frame.
+- **PixiJS** keeps Rosette’s back hair, skirt lining and legs visible across
+  frames. WebGL could reject the first unmasked draws when the unused mask
+  sampler still pointed at the texture being drawn into.
 - **README** now shows the viewer and seven close-ups rendered in Mochi2D.
 
 ## 0.24.1

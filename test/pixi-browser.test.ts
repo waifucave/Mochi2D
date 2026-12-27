@@ -3,7 +3,8 @@
  * MochiSprite in a Pixi scene against Mochi2D's own view at the same
  * framing, under a container's transform, alpha and mask, with Pixi's
  * pointer events and ticker. Needs `npm run build:lib`, pixi.js (a dev
- * dependency) and the pre-installed Playwright; skipped otherwise.
+ * dependency) and Playwright. The Rosette example test uses the bundled
+ * sample and can also run without a local DeepSeek-chan model.
  *
  * The scenes place the sprite so that its texture's pixels fall on the
  * canvas's pixels (DeepSeek-chan's canvas is 3749 × 7697, so at 1/16 the
@@ -20,7 +21,6 @@ import { DEEPSEEK_SETTINGS, HAVE_DEEPSEEK, deepseekExample } from "./support/dee
 
 const root = resolve(__dirname, "..");
 let available =
-  HAVE_DEEPSEEK &&
   existsSync(join(root, "dist", "lib", "pixi.js")) &&
   existsSync(join(root, "node_modules", "pixi.js", "dist", "pixi.mjs"));
 try {
@@ -37,7 +37,7 @@ interface Diff {
   covered: number;
 }
 
-describe.skipIf(!available)("mochi2d/pixi (headless Chromium, PixiJS v8)", () => {
+describe.skipIf(!available || !HAVE_DEEPSEEK)("mochi2d/pixi (headless Chromium, PixiJS v8)", () => {
   let server: RunningServer;
   let browser: Browser;
   let page: Page;
@@ -373,3 +373,49 @@ describe.skipIf(!available)("mochi2d/pixi (headless Chromium, PixiJS v8)", () =>
     expect((r as { log: string }).log).toMatch(/509 parameters/);
   }, 150000);
 });
+
+it.skipIf(!available)(
+  "draws Rosette’s back hair on successive frames of the PixiJS example",
+  async () => {
+    const server = await startStaticServer(root, root);
+    let browser: Browser | undefined;
+    try {
+      browser = await launchChromium();
+      const page = await browser.newPage({ viewport: { width: 800, height: 900 } });
+      await page.goto(new URL("examples/pixi/index.html", server.url).href, { waitUntil: "load" });
+      await page.waitForFunction("window.mochi2dExample !== undefined", undefined, {
+        timeout: 120000,
+      });
+      const result = await page.evaluate<{ error: number; hair: number }>(`(() => {
+      const { app, chan, holder } = window.mochi2dExample;
+      app.stop();
+      holder.rotation = 0;
+      const model = chan.model;
+      for (const effect of ["idle", "eyeBlink", "breath", "look", "physics"])
+        model.setEffect(effect, false);
+      model.stopMotions();
+      model.resetParameters();
+      // Redraw the sprite after Pixi has sampled its texture alongside the floor.
+      for (const x of [5, 0]) {
+        model.setParameter("ParamAngleX", x);
+        chan.update(0);
+        app.render();
+      }
+      // Only the pink locks cover this area left of her arm on the 720 × 540 stage.
+      const gl = app.renderer.gl;
+      const pixels = new Uint8Array(58 * 140 * 4);
+      gl.readPixels(230, gl.drawingBufferHeight - 337, 58, 140, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+      let hair = 0;
+      for (let i = 0; i < pixels.length; i += 4)
+        if (pixels[i] > pixels[i + 1] + 18 && pixels[i] > pixels[i + 2] + 8) hair++;
+      return { error: gl.getError(), hair };
+    })()`);
+      expect(result.error).toBe(0);
+      expect(result.hair).toBeGreaterThan(4000);
+    } finally {
+      await browser?.close();
+      await server.close();
+    }
+  },
+  150000,
+);
