@@ -93,6 +93,8 @@ describe.skipIf(!available)("the README's viewer screenshot (headless Chromium)"
       const { stage, model } = window.mochi2dViewer;
       const rt = model.runtime, canvas = stage.canvas;
       document.getElementById("play-toggle").click();
+      // Exclude the time spent loading the sample from the playback bar.
+      stage.clock.reset();
       document.getElementById("show-fps").click();
       const bg = document.getElementById("bg-color");
       bg.value = "#f4eff2";
