@@ -96,10 +96,10 @@ You can also [open Rosette directly](http://localhost:5173/?model=samples/rosett
 while the server is running.
 
 - In **Resources**, double-click **HeadTurn.motion3.json** under **Motions › Turn**.
-- Under **Expressions**, double-click **Fond** for heart pupils or **DeathStare** for the shaded eyes.
+- Under **Expressions**, double-click **Fond** for heart pupils or **Crimson** for a red glare.
 - Use the wheel or pinch to zoom. Double-click or double-tap the stage to see the full pose again.
 
-![Four Rosette poses rendered by Mochi2D, showing a right turn, a wink with SoftSmile, the heart pupils of Fond and the red eyes of Death Stare](docs/images/rosette-expressions.png)
+![Four Rosette poses rendered by Mochi2D, showing a right turn, a wink with SoftSmile, the heart pupils of Fond and the red eyes of Crimson](docs/images/rosette-expressions.png)
 
 **File › Models…** also lists the small [Mochi sample](samples/mochi/) and
 models in `assets/models/`. To open your own model, drop a folder or zip
@@ -196,6 +196,11 @@ npm run mochi2d -- render samples/rosette --params ParamAngleX=20 \
 npm run mochi2d -- render samples/rosette --expression DeathStare --time 0.6 \
   --size 720x720 --view 0,0.35,920 --out out/stare.png
 ```
+
+Try `DeathStare`, `HollowShock` and `Lunatic` in the same command or in the viewer.
+Each expression changes the light on Rosette’s face and hair while she blinks and speaks.
+
+![Rosette with violet rings and a still mouth, an icy blue gaze and parted lips, then a crooked smile in split violet light](docs/images/rosette-lighting.png)
 
 The server reads files only under its `--root` folders, writes nothing and
 makes no network requests. Renders need Playwright's Chromium. See

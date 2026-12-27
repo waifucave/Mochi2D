@@ -121,7 +121,7 @@ describe.skipIf(!built)("the built package", () => {
       [join(root, "examples", "node", "evaluate.mjs"), "--seconds", "1"],
       { cwd: root, encoding: "utf8" },
     );
-    expect(out).toMatch(/Rosette\.model3\.json: 131 parameters, 165 drawables, physics on/);
+    expect(out).toMatch(/Rosette\.model3\.json: 135 parameters, 203 drawables, physics on/);
     expect(out).toMatch(/motion motions\/HeadTurn\.motion3\.json: started/);
     expect(out).toMatch(/visible bounds: x -?\d/);
   }, 60000);

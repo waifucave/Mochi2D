@@ -79,6 +79,7 @@
       const chan = await MochiSprite.from(url, {
         renderer: app.renderer,
         ticker: app.ticker,
+        runtime: { animation: { settle: requested === null } },
       }).catch((e) => {
         // A missing model gets the hint; a refused or damaged one, its error's name and message.
         const missing = e.name === "FileNotFoundError" || /\b404\b|not found/i.test(e.message);

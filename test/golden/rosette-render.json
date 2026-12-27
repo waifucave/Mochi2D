@@ -2,6 +2,6 @@
   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
   "width": 384,
   "height": 512,
-  "nonBackground": 97807,
-  "sha256": "37f2ae7568ab34e7b7a6c75c75b665999e8e17573fda2e62e5391f484dae7fcf"
+  "nonBackground": 97759,
+  "sha256": "1c05a566dc64b446e5f2232918779623b81d9f5aeeb3800abc2b24c0b414ee74"
 }

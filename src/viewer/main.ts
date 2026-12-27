@@ -200,7 +200,11 @@ try {
 /** Loads a model for drawing with the viewer's texture budget and mask setting. */
 function loadForStage(source: FileSource, settingsPath: string, reuse?: ModelRuntime) {
   if (!stage) throw new Error("WebGL2 is not available");
+  // Rosette's resting lids and mouth are off-centre in their input ranges.
+  // Start the sample at equilibrium so the first frame doesn't kick the hair and jaw.
+  const settle = source === current?.source && isRosette(current.listedPath ?? "");
   return loadLiveModel(stage.gl, source, settingsPath, {
+    runtime: { animation: { settle } },
     textureBudget: resolveTextureBudget(textureBudget, device).bytes,
     ...(device.constrained ? { decodeWorkers: 1 } : {}),
     masks: maskSizeEl.value as MaskSetting,

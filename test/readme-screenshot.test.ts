@@ -3,7 +3,7 @@
  * headless Chromium, opened on its empty state, where one click opens the
  * sample model «Rosette» (samples/rosette/). The test checks that path every run:
  * the offer, the click, the model drawn. With MOCHI2D_UPDATE_IMAGES=1 it also
- * writes the screenshot and the expression strip from the same model.
+ * writes the screenshot and both expression strips from the same model.
  *
  * Needs `npm run build` and the pre-installed Playwright; skipped otherwise.
  */
@@ -18,6 +18,7 @@ import { decodePng } from "../tools/lib/png.js";
 const root = resolve(__dirname, "..");
 const SHOT = join(root, "docs", "images", "viewer-rosette.png");
 const FACES = join(root, "docs", "images", "rosette-expressions.png");
+const LIGHTING = join(root, "docs", "images", "rosette-lighting.png");
 const UPDATE = process.env.MOCHI2D_UPDATE_IMAGES === "1";
 const VIEWPORT = { width: 1280, height: 730 };
 const SCALE = 2;
@@ -51,11 +52,13 @@ describe.skipIf(!available)("the README's viewer screenshot (headless Chromium)"
     await server?.close();
   }, 60000);
 
-  it("opens the sample in one click and draws the portrait and four expressions", async () => {
+  it("opens the sample in one click and draws the resting portrait and both expression strips", async () => {
     await page.waitForSelector("#sample-offer:not([hidden])", { timeout: 30000 });
     expect(await page.evaluate("document.getElementById('open-sample').textContent")).toContain(
       "Rosette",
     );
+    // Keep the first physics steps under test control.
+    await page.evaluate("window.mochi2dViewer.stage.stop()");
     await page.click("#open-sample");
     await page.waitForFunction(
       "/Rosette\\.model3\\.json: moc3 v4|failed/.test(document.getElementById('status').textContent)",
@@ -63,17 +66,35 @@ describe.skipIf(!available)("the README's viewer screenshot (headless Chromium)"
       { timeout: 60000 },
     );
     expect(await page.evaluate("document.getElementById('status').textContent")).toMatch(
-      /Rosette\.model3\.json: moc3 v4, 165 drawables, 131 parameters, 2 textures/,
+      /Rosette\.model3\.json: moc3 v4, 203 drawables, 135 parameters, 2 textures/,
     );
     expect(await page.evaluate("document.getElementById('sample-offer').hidden")).toBe(true);
     expect(await page.evaluate("document.getElementById('show-hit-areas').checked")).toBe(false);
+    // A cold start gave the jaw, eyelids and skirt an impulse on the second frame.
+    const impulse = await page.evaluate<number>(`(() => {
+      const rt = window.mochi2dViewer.model.runtime;
+      for (const e of ["idle", "eyeBlink", "breath", "look"]) rt.setEffect(e, false);
+      rt.stopMotions();
+      rt.resetParameters();
+      rt.setEffect("physics", true);
+      rt.update(0);
+      let peak = 0;
+      for (let frame = 0; frame < 6; frame++) {
+        rt.update(1 / 60);
+        for (const id of ["ParamJawSoft", "ParamEyeSoftL", "ParamPleat"])
+          peak = Math.max(peak, Math.abs(rt.getParameter(id)));
+      }
+      return peak;
+    })()`);
+    expect(impulse).toBeLessThan(0.0001);
     // Pause on the original portrait with its ornaments. Use the viewer's own
     // display controls, camera and expression player. Capture the full page.
     await page.evaluate(`(async () => {
       const { stage, model } = window.mochi2dViewer;
       const rt = model.runtime, canvas = stage.canvas;
-      stage.stop();
       document.getElementById("play-toggle").click();
+      // Exclude the time spent loading the sample from the playback bar.
+      stage.clock.reset();
       document.getElementById("show-fps").click();
       const bg = document.getElementById("bg-color");
       bg.value = "#f4eff2";
@@ -122,21 +143,31 @@ describe.skipIf(!available)("the README's viewer screenshot (headless Chromium)"
       }
     expect(differing / total).toBeGreaterThan(0.05);
 
-    // Exercise every pose even when not refreshing the checked-in pictures.
-    const png = await page.evaluate<string>(`(async () => {
+    // Exercise every pose even when the pictures are not being regenerated.
+    type Pose = [
+      expression: string | null,
+      turn: number,
+      roll: number,
+      gaze: number,
+      background: string,
+    ];
+    const portraits = async (
+      target: string,
+      panels: Pose[],
+      size: number,
+      fill: number,
+      center: number,
+    ) => {
+      const png = await page.evaluate<string>(`(async () => {
         const {stage,model} = window.mochi2dViewer;
         const rt = model.runtime, {width, height} = stage.canvas;
+        const poses = ${JSON.stringify(panels)};
+        const size = ${size};
         const sheet = document.createElement("canvas");
-        sheet.width = 4 * 480 + 3 * 8;
-        sheet.height = 480;
+        sheet.width = poses.length * (size + 8) - 8;
+        sheet.height = size;
         const ctx = sheet.getContext("2d");
         ctx.imageSmoothingQuality = "high";
-        const poses = [
-          [null, 28, 12, 0.33, "#eee8f2"],
-          ["SoftSmile", -8, 3, 0.02, "#fae7e8"],
-          ["Fond", -20, 10, 0.15, "#eadce7"],
-          ["DeathStare", 0, 15, 0, "#342b3b"],
-        ];
         for (const [i,[expression,turn,roll,gaze,backdrop]] of poses.entries()) {
           rt.clearExpression({fadeOut:0});
           rt.resetParameters();
@@ -152,20 +183,40 @@ describe.skipIf(!available)("the README's viewer screenshot (headless Chromium)"
           bg.value = backdrop;
           bg.dispatchEvent(new Event("input"));
           model.resetView();
-          model.view.zoom = width / (.68 * model.framing(width, height).k);
+          model.view.zoom = width / (${fill} * model.framing(width, height).k);
           model.view.dx = turn * .0024 - .019;
-          model.view.dy = .391;
+          model.view.dy = ${center};
           stage.tick(.05);
           const frame = await createImageBitmap(new Blob([await stage.screenshot()], {type:"image/png"}));
-          ctx.drawImage(frame,0,(height-width)/2,width,width,i*488,0,480,480);
+          ctx.drawImage(frame,0,(height-width)/2,width,width,i*(size+8),0,size,size);
           frame.close();
         }
         return sheet.toDataURL("image/png").split(",")[1];
       })()`);
-    const strip = Buffer.from(png, "base64");
-    const poses = decodePng(strip);
+      const strip = Buffer.from(png, "base64");
+      const image = decodePng(strip);
+      const dimensions = [panels.length * (size + 8) - 8, size];
+      expect([image.width, image.height]).toEqual(dimensions);
+      if (UPDATE) writeFileSync(target, strip);
+      const saved = decodePng(new Uint8Array(readFileSync(target)));
+      expect([saved.width, saved.height]).toEqual(dimensions);
+      return image;
+    };
+
+    const poses = await portraits(
+      FACES,
+      [
+        [null, 28, 12, 0.33, "#eee8f2"],
+        ["SoftSmile", -8, 3, 0.02, "#fae7e8"],
+        ["Fond", -20, 10, 0.15, "#eadce7"],
+        ["Crimson", 0, 15, 0, "#342b3b"],
+      ],
+      480,
+      0.68,
+      0.391,
+    );
     expect([poses.width, poses.height]).toEqual([1944, 480]);
-    // The fourth eye line has the dark shadow of Death Stare.
+    // The fourth eye line has the dark shadow of Crimson.
     const brightness = (panel: number) => {
       let sum = 0;
       for (let y = 201; y < 234; y += 2)
@@ -174,9 +225,30 @@ describe.skipIf(!available)("the README's viewer screenshot (headless Chromium)"
       return sum;
     };
     expect(brightness(3)).toBeLessThan(brightness(2) * 0.75);
-    if (UPDATE) writeFileSync(FACES, strip);
-    const faces = decodePng(new Uint8Array(readFileSync(FACES)));
-    expect([faces.width, faces.height]).toEqual([poses.width, poses.height]);
+
+    const effects = await portraits(
+      LIGHTING,
+      [
+        ["DeathStare", 0, 0, 0, "#ecdfeb"],
+        ["HollowShock", 0, 0, 0, "#6e7490"],
+        ["Lunatic", 0, 0, 0, "#39357e"],
+      ],
+      640,
+      0.465,
+      0.437,
+    );
+    // Compare the lighting on the face without sampling the backdrops.
+    const coolness = (panel: number) => {
+      let total = 0;
+      for (let y = 200; y < 440; y += 2)
+        for (let x = 214; x < 426; x += 2) {
+          const i = (y * effects.width + panel * 648 + x) * 4;
+          total += effects.data[i + 2]! - effects.data[i]!;
+        }
+      return total / (120 * 106);
+    };
+    expect(coolness(1)).toBeGreaterThan(coolness(0) + 10);
+    expect(coolness(2)).toBeGreaterThan(coolness(1) + 10);
     expect(errors).toEqual([]);
   }, 180000);
 });

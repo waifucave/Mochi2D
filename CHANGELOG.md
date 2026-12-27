@@ -18,11 +18,18 @@ internal and can change in any release.
 
 - **Viewer and examples** now offer Rosette as the default sample. Her
   [MIT-licensed model and artwork](samples/README.md) include ten motions,
-  twelve expressions and physics. The viewer fits her portrait above the
+  fifteen expressions and physics. The viewer fits her portrait above the
   playback controls. Mochi remains available from **File › Models…**.
 - Turning off **Display › Frame rate** also hides the performance counters
   in the playback bar for a clean view.
-- **README** now shows the viewer and four close-ups rendered in Mochi2D.
+- **Rosette** has three expressions with moving light and shadow.
+  DeathStare has violet irises, HollowShock has a blue glow and Lunatic
+  has a tilted grin. The original red-eyed stare is now called Crimson.
+  The viewer and examples settle Rosette’s physics before her first frame.
+- **PixiJS** keeps Rosette’s back hair, skirt lining and legs visible across
+  frames. WebGL could reject the first unmasked draws when the unused mask
+  sampler still pointed at the texture being drawn into.
+- **README** now shows the viewer and seven close-ups rendered in Mochi2D.
 
 ## 0.24.1
 

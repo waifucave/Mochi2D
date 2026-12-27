@@ -1,57 +1,42 @@
 {
   "Type": "Live2D Expression",
-  "FadeInTime": 0.285,
+  "FadeInTime": 0.28,
   "FadeOutTime": 0.49,
   "Parameters": [
     {
-      "Id": "ParamAnger",
+      "Id": "ParamAlarm",
       "Value": 1,
-      "Blend": "Overwrite"
+      "Blend": "Add"
     },
     {
-      "Id": "ParamBrowLAngle",
-      "Value": -1,
-      "Blend": "Overwrite"
+      "Id": "ParamAnger",
+      "Value": 0,
+      "Blend": "Multiply"
     },
     {
-      "Id": "ParamBrowRAngle",
-      "Value": -1,
-      "Blend": "Overwrite"
+      "Id": "ParamEyeLight",
+      "Value": 0,
+      "Blend": "Multiply"
     },
     {
-      "Id": "ParamBrowLForm",
-      "Value": -0.19,
-      "Blend": "Overwrite"
+      "Id": "ParamEyeBallForm",
+      "Value": 0,
+      "Blend": "Multiply"
     },
     {
-      "Id": "ParamBrowRForm",
-      "Value": -0.18,
-      "Blend": "Overwrite"
+      "Id": "ParamEyeBallX",
+      "Value": 0,
+      "Blend": "Multiply"
     },
     {
-      "Id": "ParamBrowInnerUp",
-      "Value": -0.83,
-      "Blend": "Overwrite"
+      "Id": "ParamEyeBallY",
+      "Value": 0,
+      "Blend": "Multiply"
     },
     {
-      "Id": "ParamBrowLX",
-      "Value": -0.46,
-      "Blend": "Overwrite"
-    },
-    {
-      "Id": "ParamBrowRX",
-      "Value": -0.46,
-      "Blend": "Overwrite"
-    },
-    {
-      "Id": "ParamBrowLY",
-      "Value": -0.69,
-      "Blend": "Overwrite"
-    },
-    {
-      "Id": "ParamBrowRY",
-      "Value": -0.75,
-      "Blend": "Overwrite"
+      "Id": "ParamConvergence",
+      "Value": 0,
+      "Blend": "Multiply"
     },
     {
       "Id": "ParamEyeLSmile",
@@ -65,12 +50,12 @@
     },
     {
       "Id": "ParamEyeLSquint",
-      "Value": 0.09,
+      "Value": 0,
       "Blend": "Overwrite"
     },
     {
       "Id": "ParamEyeRSquint",
-      "Value": 0.06,
+      "Value": 0,
       "Blend": "Overwrite"
     },
     {
@@ -85,72 +70,107 @@
     },
     {
       "Id": "ParamMouthForm",
-      "Value": -0.64,
+      "Value": 0,
       "Blend": "Overwrite"
     },
     {
       "Id": "ParamMouthCornerL",
-      "Value": -0.24,
+      "Value": 0,
       "Blend": "Overwrite"
     },
     {
       "Id": "ParamMouthCornerR",
-      "Value": -0.29,
+      "Value": 0,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamMouthX",
+      "Value": 0,
       "Blend": "Overwrite"
     },
     {
       "Id": "ParamMouthPress",
-      "Value": 0.27,
+      "Value": 0,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamMouthPucker",
+      "Value": 0,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamMouthFunnel",
+      "Value": 0,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamBrowLX",
+      "Value": 0,
+      "Blend": "Overwrite"
+    },
+    {
+      "Id": "ParamBrowRX",
+      "Value": 0,
       "Blend": "Overwrite"
     },
     {
       "Id": "ParamDeathStare",
       "Value": 1,
-      "Blend": "Overwrite"
-    },
-    {
-      "Id": "ParamEyeLight",
-      "Value": 0,
-      "Blend": "Overwrite"
-    },
-    {
-      "Id": "ParamEyeBallForm",
-      "Value": -0.66,
-      "Blend": "Overwrite"
+      "Blend": "Add"
     },
     {
       "Id": "ParamEyeLOpen",
-      "Value": 1.088,
+      "Value": 1.02,
       "Blend": "Multiply"
     },
     {
       "Id": "ParamEyeROpen",
-      "Value": 1.089,
+      "Value": 1.02,
       "Blend": "Multiply"
     },
     {
-      "Id": "ParamEyeBallX",
-      "Value": 0,
-      "Blend": "Overwrite"
+      "Id": "ParamBrowLAngle",
+      "Value": -0.64,
+      "Blend": "Add"
     },
     {
-      "Id": "ParamEyeBallY",
-      "Value": -0.054,
-      "Blend": "Overwrite"
+      "Id": "ParamBrowRAngle",
+      "Value": -0.7,
+      "Blend": "Add"
     },
     {
-      "Id": "ParamConvergence",
-      "Value": 0.39,
-      "Blend": "Overwrite"
+      "Id": "ParamBrowLForm",
+      "Value": -0.39,
+      "Blend": "Add"
     },
     {
-      "Id": "ParamMouthX",
-      "Value": -0.065,
-      "Blend": "Overwrite"
+      "Id": "ParamBrowRForm",
+      "Value": -0.35,
+      "Blend": "Add"
+    },
+    {
+      "Id": "ParamBrowLY",
+      "Value": -0.24,
+      "Blend": "Add"
+    },
+    {
+      "Id": "ParamBrowRY",
+      "Value": -0.22,
+      "Blend": "Add"
+    },
+    {
+      "Id": "ParamBrowInnerUp",
+      "Value": -0.34,
+      "Blend": "Add"
     },
     {
       "Id": "ParamAngleY",
-      "Value": -5.4,
+      "Value": -8.6,
+      "Blend": "Add"
+    },
+    {
+      "Id": "ParamAngleZ",
+      "Value": 11,
       "Blend": "Add"
     }
   ]
