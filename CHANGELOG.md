@@ -24,7 +24,8 @@ internal and can change in any release.
   in the playback bar for a clean view.
 - **Rosette** has three expressions with moving light and shadow.
   DeathStare has violet irises, HollowShock has a blue glow and Lunatic
-  has a tilted grin. The original red-eyed stare is now called Crimson.
+  has a crooked grin. Lunatic now holds her head nearly upright while
+  still following head roll. The original red-eyed stare is now Crimson.
   The viewer and examples settle Rosette’s physics before her first frame.
 - **PixiJS** keeps Rosette’s back hair, skirt lining and legs visible across
   frames. WebGL could reject the first unmasked draws when the unused mask

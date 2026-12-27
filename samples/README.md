@@ -16,8 +16,8 @@ Double-click a file in **Resources** to play it. Try **HeadTurn** under
 ![DeathStare, HollowShock and Lunatic on Rosette](../docs/images/rosette-lighting.png)
 
 From left to right, **DeathStare** has glowing violet rings, **HollowShock**
-raises the lower eyelids around pale blue irises, and **Lunatic** tilts her
-head into a crooked smile. Switch between them while playing a motion to
+raises the lower eyelids around pale blue irises, and **Lunatic** pairs a
+crooked smile with a nearly level gaze. Switch between them during a motion to
 see the light move with her face. Each expression keeps the blink and lip
 sync controls active. The earlier red-eyed DeathStare is now **Crimson**.
 
